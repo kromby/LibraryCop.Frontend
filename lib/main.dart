@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
+import 'package:http/http.dart' as http;
 
 void main() {
   runApp(const MyApp());
@@ -48,13 +51,42 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
+class Book {
+  final String isbn;
+  final String title;
+  final String author;
+
+  const Book({required this.isbn, required this.title, required this.author});
+
+  factory Book.fromJson(Map<String, dynamic> json) {
+    return Book(
+        isbn: json['isbn'], title: json['title'], author: json['author']);
+  }
+}
+
 class _MyHomePageState extends State<MyHomePage> {
   String _isbn = "";
   String _mainText = "Ýttu á plúsinn til þess að skanna bók";
+  String _title = '';
+  String _author = '';
+  //late Future<Book> book;
 
   void _scanBook() async {
     String barcodeNumber = await FlutterBarcodeScanner.scanBarcode(
         "#ff6666", "Cancel", false, ScanMode.DEFAULT);
+
+    Future<Book> fetchBook() async {
+      final response = await http.get(Uri.parse(
+          'https://func-librarycop.azurewebsites.net/api/books/$barcodeNumber?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw=='));
+
+      if (response.statusCode == 200) {
+        return Book.fromJson(jsonDecode(response.body));
+      } else {
+        throw Exception('Failed to load book');
+      }
+    }
+
+    Book book = await fetchBook();
 
     setState(() {
       // This call to setState tells the Flutter framework that something has
@@ -64,6 +96,8 @@ class _MyHomePageState extends State<MyHomePage> {
       // called again, and so nothing would appear to happen.
       _isbn = barcodeNumber;
       _mainText = "Þú varst að skanna bók!";
+      _author = book.author;
+      _title = book.title;
     });
   }
 
@@ -105,9 +139,14 @@ class _MyHomePageState extends State<MyHomePage> {
               '$_mainText',
             ),
             Text(
-              '$_isbn',
+              _title,
+              style: Theme.of(context).textTheme.headline2,
+            ),
+            Text(
+              '$_author',
               style: Theme.of(context).textTheme.headline4,
             ),
+            Text('$_isbn')
           ],
         ),
       ),
