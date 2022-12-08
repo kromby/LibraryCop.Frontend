@@ -1,0 +1,14 @@
+### Boksala testt
+GET https://www.boksala.is/elastic/boksala_index/_search
+ Content-Type: application/json
+
+{"query":{"match":{"print_isbn_canonical":9789979527053}}}
+
+
+### LibraryCop - Get Book
+GET http://localhost:7251/api/books/9789979527053
+
+
+### LibraryCop - PROD
+GET https://func-librarycop.azurewebsites.net/api/books/9789979332817?code=
+
