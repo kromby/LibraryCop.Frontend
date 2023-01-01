@@ -1,8 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
-import 'package:http/http.dart' as http;
+import 'package:librarycop_frontent/book_widget.dart';
 
 void main() {
   runApp(const MyApp());
@@ -65,28 +63,14 @@ class Book {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  String _isbn = "";
-  String _mainText = "Ýttu á plúsinn til þess að skanna bók";
-  String _title = '';
-  String _author = '';
+  String _mainText = 'Ýttu á plúsinn til þess að skanna bók';
+  String _isbn = '';
   //late Future<Book> book;
 
   void _scanBook() async {
-    String barcodeNumber = await FlutterBarcodeScanner.scanBarcode(
-        "#ff6666", "Cancel", false, ScanMode.DEFAULT);
-
-    Future<Book> fetchBook() async {
-      final response = await http.get(Uri.parse(
-          'https://func-librarycop.azurewebsites.net/api/books/$barcodeNumber?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw=='));
-
-      if (response.statusCode == 200) {
-        return Book.fromJson(jsonDecode(response.body));
-      } else {
-        throw Exception('Failed to load book');
-      }
-    }
-
-    Book book = await fetchBook();
+    // _isbn = await FlutterBarcodeScanner.scanBarcode(
+    //     "#ff6666", "Cancel", false, ScanMode.DEFAULT);
+    _isbn = '9789935118455';
 
     setState(() {
       // This call to setState tells the Flutter framework that something has
@@ -94,10 +78,7 @@ class _MyHomePageState extends State<MyHomePage> {
       // so that the display can reflect the updated values. If we changed
       // _counter without calling setState(), then the build method would not be
       // called again, and so nothing would appear to happen.
-      _isbn = barcodeNumber;
-      _mainText = "Þú varst að skanna bók!";
-      _author = book.author;
-      _title = book.title;
+      _mainText = 'Þú varst að skanna bók!';
     });
   }
 
@@ -135,25 +116,15 @@ class _MyHomePageState extends State<MyHomePage> {
           // horizontal).
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text(
-              '$_mainText',
-            ),
-            Text(
-              _title,
-              style: Theme.of(context).textTheme.headline2,
-            ),
-            Text(
-              '$_author',
-              style: Theme.of(context).textTheme.headline4,
-            ),
-            Text('$_isbn')
+            Text(_mainText),
+            if (_isbn.length > 5) BookWidget(isbn: _isbn),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _scanBook,
         tooltip: 'Skanna bók',
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.search),
       ), // This trailing comma makes auto-formatting nicer for build methods.
     );
   }

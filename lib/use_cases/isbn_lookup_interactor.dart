@@ -1,0 +1,22 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import '../entities/book.dart';
+
+class ISBNLookupInteractor {
+  final String isbn;
+
+  const ISBNLookupInteractor({required this.isbn});
+
+  Future<Book> getBookInformation() async {
+    final response = await http.get(Uri.parse(
+        'https://func-librarycop.azurewebsites.net/api/books/$isbn?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw=='));
+
+    if (response.statusCode == 200) {
+      return Book.fromJson(jsonDecode(response.body));
+    } else {
+      throw Exception('Failed to load book');
+    }
+  }
+}

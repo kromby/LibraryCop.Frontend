@@ -1,8 +1,8 @@
 ### Full leitir request - search 9789979340928
 GET https://leitir.is/primaws/rest/pub/pnxs?blendFacetsSeparately=false&disableCache=false&getMore=0&inst=354ILC_NETWORK&lang=is&limit=10&newspapersActive=false&newspapersSearch=false&offset=0&pcAvailability=false&q=any,contains,9789979340928&qExclude=&qInclude=&rapido=false&refEntryActive=false&rtaLinks=true&scope=10000_MYLIB&searchInFulltextUserSelection=false&skipDelivery=Y&sort=rank&tab=MyLibrary&vid=354ILC_NETWORK:10000_UNION
 
-### Trimmed leitir request - search 9789979340928
-GET https://leitir.is/primaws/rest/pub/pnxs?q=any,contains,9789979340928&vid=354ILC_NETWORK:10000_UNION
+### Trimmed leitir request - search isbn
+GET https://leitir.is/primaws/rest/pub/pnxs?q=any,contains,9789935117540&vid=354ILC_NETWORK:10000_UNION
 
 ### Leitir full get by ID - 991011175419706886
 GET https://leitir.is/primaws/rest/pub/pnxs/L/alma991011175419706886?vid=354ILC_NETWORK%3A10000_UNION&lang=is%2Cis&search_scope=10000_MYLIB&adaptor=Local+Search+Engine
