@@ -15,6 +15,7 @@ class BookWidget extends StatefulWidget {
 
 class _BookWidgetState extends State<BookWidget> {
   bool _saved = false;
+  String buttonText = 'Taka bók út';
 
   _BookWidgetState();
 
@@ -32,7 +33,34 @@ class _BookWidgetState extends State<BookWidget> {
         future: book,
         builder: (context, snapshot) {
           if (snapshot.hasData) {
-            return BookInfoWidget(book: snapshot.data!, saved: _saved);
+            return Column(
+              children: [
+                BookInfoWidget(book: snapshot.data!, saved: _saved),
+                const Divider(),
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    color: _saved ? Colors.amber[600] : Colors.green[900],
+                  ),
+                  child: Center(
+                    child: TextButton(
+                      onPressed: _onPressed,
+                      child: Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: Text(
+                          buttonText,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 30,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
           } else if (snapshot.hasError) {
             return Text('${snapshot.error}');
           }
@@ -45,6 +73,7 @@ class _BookWidgetState extends State<BookWidget> {
   void _onPressed() {
     setState(() {
       _saved = _saved ? false : true;
+      buttonText = _saved ? 'Skila bók' : 'Taka bók út';
     });
   }
 }
