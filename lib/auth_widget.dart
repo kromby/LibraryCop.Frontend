@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:librarycop_frontent/book_widget.dart';
 import 'package:librarycop_frontent/home_widget.dart';
 
 class AuthWidget extends StatelessWidget {

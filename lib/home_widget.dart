@@ -27,8 +27,9 @@ class _HomeWidgetState extends State<HomeWidget> {
   //late Future<Book> book;
 
   void _scanBook() async {
-    _isbn = await FlutterBarcodeScanner.scanBarcode(
-        "#ff6666", "Cancel", false, ScanMode.DEFAULT);
+    // _isbn = await FlutterBarcodeScanner.scanBarcode(
+    //     "#ff6666", "Cancel", false, ScanMode.DEFAULT);
+    _isbn = '564684654';
     // _isbn = '9789979335207';
 
     setState(() {

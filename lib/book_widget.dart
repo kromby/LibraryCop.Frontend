@@ -25,7 +25,7 @@ class _BookWidgetState extends State<BookWidget> {
     return futureWidget;
   }
 
-  FutureBuilder<Book> getBookInfo(String isbn) {
+  Widget getBookInfo(String isbn) {
     ISBNLookupInteractor interactor = ISBNLookupInteractor(isbn: isbn);
     var book = interactor.getBookInformation();
 
@@ -35,30 +35,36 @@ class _BookWidgetState extends State<BookWidget> {
           if (snapshot.hasData) {
             return Column(
               children: [
-                BookInfoWidget(book: snapshot.data!, saved: _saved),
                 const Divider(),
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(30),
-                    color: _saved ? Colors.amber[600] : Colors.green[900],
-                  ),
-                  child: Center(
-                    child: TextButton(
-                      onPressed: _onPressed,
-                      child: Padding(
-                        padding: const EdgeInsets.all(10.0),
-                        child: Text(
-                          buttonText,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 30,
-                            fontWeight: FontWeight.w500,
+                if (snapshot.data!.title != '')
+                  BookInfoWidget(book: snapshot.data!, saved: _saved)
+                else
+                  Text('Bók $isbn fannst ekki!',
+                      style: Theme.of(context).textTheme.headline5),
+                const Divider(),
+                if (snapshot.data!.title != '')
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      color: _saved ? Colors.amber[600] : Colors.green[900],
+                    ),
+                    child: Center(
+                      child: TextButton(
+                        onPressed: _onPressed,
+                        child: Padding(
+                          padding: const EdgeInsets.all(10.0),
+                          child: Text(
+                            buttonText,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 30,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
               ],
             );
           } else if (snapshot.hasError) {

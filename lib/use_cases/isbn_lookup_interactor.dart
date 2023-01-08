@@ -15,8 +15,10 @@ class ISBNLookupInteractor {
 
     if (response.statusCode == 200) {
       return Book.fromJson(jsonDecode(response.body));
+    } else if (response.statusCode == 404) {
+      return Book(isbn: isbn, title: '', author: '');
     } else {
-      throw Exception('Failed to load book');
+      throw Exception('Upp kom villa við að sækja bók');
     }
   }
 }
