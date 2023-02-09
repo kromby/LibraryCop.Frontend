@@ -8,4 +8,4 @@ GET https://leitir.is/primaws/rest/pub/pnxs?q=any,contains,9789935118455&vid=354
 GET https://leitir.is/primaws/rest/pub/pnxs/L/alma991011175419706886?vid=354ILC_NETWORK%3A10000_UNION&lang=is%2Cis&search_scope=10000_MYLIB&adaptor=Local+Search+Engine
 
 ### Leitir trimmed get by ID - 9789935118455
-GET https://leitir.is/primaws/rest/pub/pnxs/L/alma9789935118455?vid=354ILC_NETWORK%3A10000_UNION
+GET https://leitir.is/primaws/rest/pub/pnxs/L/alma991009719519706886?vid=354ILC_NETWORK%3A10000_UNION

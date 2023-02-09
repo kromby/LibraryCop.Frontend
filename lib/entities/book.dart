@@ -1,23 +1,29 @@
+import 'dart:convert';
+
+import 'package:librarycop_frontent/entities/book_detail.dart';
+import 'package:librarycop_frontent/entities/book_operation.dart';
+
 class Book {
   final String isbn;
-  final String title;
-  final String author;
-  final String? imageUrl;
-  final String? link;
+  final String publisher;
+  final BookDetail detail;
+  final List<BookOperation> operations;
 
   const Book(
       {required this.isbn,
-      required this.title,
-      required this.author,
-      this.imageUrl,
-      this.link});
+      required this.publisher,
+      required this.detail,
+      required this.operations});
 
   factory Book.fromJson(Map<String, dynamic> json) {
+    var jsonList = json['operations'] as List;
+    List<BookOperation> ops =
+        jsonList.map((op) => BookOperation.fromJson(op)).toList();
+
     return Book(
         isbn: json['isbn'],
-        title: json['title'],
-        author: json['author'],
-        imageUrl: json['imageUrl'],
-        link: json['link']);
+        publisher: json['publisher'],
+        detail: BookDetail.fromJson(json['detail']),
+        operations: ops);
   }
 }

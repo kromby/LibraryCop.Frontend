@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:librarycop_frontent/entities/book_detail.dart';
 
 import '../entities/book.dart';
 
@@ -16,7 +17,11 @@ class ISBNLookupInteractor {
     if (response.statusCode == 200) {
       return Book.fromJson(jsonDecode(response.body));
     } else if (response.statusCode == 404) {
-      return Book(isbn: isbn, title: '', author: '');
+      return Book(
+          isbn: isbn,
+          publisher: '',
+          detail: const BookDetail(title: '', author: ''),
+          operations: List.empty());
     } else {
       throw Exception('Upp kom villa við að sækja bók');
     }

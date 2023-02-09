@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
+import 'package:librarycop_frontent/trending_widget.dart';
 
 import 'book_widget.dart';
 
@@ -27,17 +28,12 @@ class _HomeWidgetState extends State<HomeWidget> {
   //late Future<Book> book;
 
   void _scanBook() async {
-    _isbn = await FlutterBarcodeScanner.scanBarcode(
-        "#ff6666", "Cancel", false, ScanMode.DEFAULT);
-    // _isbn = '9789979335207';
+    // _isbn = await FlutterBarcodeScanner.scanBarcode(
+    //     "#ff6666", "Cancel", false, ScanMode.DEFAULT);
+    _isbn = '9789979338970';
 
     setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _mainText = 'Þú varst að skanna bók!';
+      _mainText = '';
     });
   }
 
@@ -54,7 +50,7 @@ class _HomeWidgetState extends State<HomeWidget> {
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
-        backgroundColor: Colors.black,
+        backgroundColor: Colors.orange[400],
       ),
       body: Center(
         // Center is a layout widget. It takes a single child and positions it
@@ -74,17 +70,18 @@ class _HomeWidgetState extends State<HomeWidget> {
           // center the children vertically; the main axis here is the vertical
           // axis because Columns are vertical (the cross axis would be
           // horizontal).
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: <Widget>[
             Text(_mainText),
             if (_isbn.length > 5) BookWidget(isbn: _isbn),
+            // TrendingWidget(isbn: 'isbn'),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _scanBook,
         tooltip: 'Skanna bók',
-        backgroundColor: Colors.black,
+        backgroundColor: Colors.orange[400],
         child: const Icon(Icons.search),
       ), // This trailing comma makes auto-formatting nicer for build methods.
     );

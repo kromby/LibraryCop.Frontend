@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Litli bókavörðurinn',
+      title: 'Bókasapp',
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -29,8 +29,8 @@ class MyApp extends StatelessWidget {
         appBar: AppBar(
           // Here we take the value from the MyHomePage object that was created by
           // the App.build method, and use it to set our appbar title.
-          title: const Text('Litli Bókavörðurinn'),
-          backgroundColor: Colors.black,
+          title: const Text('Bókasapp'),
+          backgroundColor: Colors.orange[400],
         ),
         body: const AuthWidget(),
       ),

@@ -94,8 +94,8 @@ class AuthWidget extends StatelessWidget {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) => const HomeWidget(
-                                          title: 'Litli bókavörðurinn')));
+                                      builder: (context) =>
+                                          const HomeWidget(title: 'Bókasapp')));
                               // builder: (context) => SecondScreen()));
                             },
                             child: Container(

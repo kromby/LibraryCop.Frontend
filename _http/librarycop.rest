@@ -1,5 +1,6 @@
 ### LibraryCop - Get Book
-GET http://localhost:7251/api/books/02505651650
+GET http://localhost:7251/api/books/9789979338970
+### 9979215747
 
 
 ### LibraryCop - PROD
