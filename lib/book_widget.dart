@@ -40,7 +40,8 @@ class _BookWidgetState extends State<BookWidget> {
                   children: [
                     BookDetailWidget(detail: snapshot.data!.detail),
                     Text('ISBN: ${snapshot.data!.isbn}'),
-                    BookOperationsWidget(saved: _saved),
+                    BookOperationsWidget(
+                        operations: snapshot.data!.operations, saved: _saved),
                     Padding(
                       padding: const EdgeInsets.all(20.0),
                       child: Container(

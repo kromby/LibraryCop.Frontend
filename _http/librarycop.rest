@@ -4,5 +4,33 @@ GET http://localhost:7251/api/books/9789979338970
 
 
 ### LibraryCop - PROD
-GET https://func-librarycop.azurewebsites.net/api/books/9789979332817?code=
+GET https://func-librarycop.azurewebsites.net/api/books/9789979332817?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==
 
+###
+POST http://localhost:7251/api/libraries/books/9789979338970
+X-Custom-Authorization: token eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MmRhYTA3Yy0zYWM0LTRjMmUtOThiNy0wNzc2MjE2OWE0YmUiLCJqdGkiOiJhNGY3N2RmZi0wMDJjLTRkNjEtYWZhZC02OWQ0MjU0MTk0YTUiLCJpYXQiOjE2NzY4MzY3NDcsIm5hbWUiOiJCbMOhaWtqYXJuaSIsImxpYnJhcnkiOiI3OWRlZTg3Mi1hNGU4LTRkOTQtOGM5ZC00YmRjZmIwYmM2MzkiLCJleHAiOjE2NzY4NTExNDcsImlzcyI6IkxpYnJhcnlDb3AiLCJhdWQiOiJCb2thc2FwcCJ9.rfoEqL6DacqhPupFXRvJqJCG4a5eeESN4Y1c7V6WZOM
+Content-Type: application/json
+
+ {
+    "ISBN": "9789935117540",
+    "LibraryID": "C56A4180-65AA-42EC-A945-5FD21DEC0538",
+    "CreatedBy": "C56A4180-65AA-42EC-A945-5FD21DEC0538"
+ }
+
+### Authentication
+POST http://localhost:7251/api/authenticate
+Content-Type: application/json
+
+{
+   "Username": "me",
+   "Password": "yes, please"
+}
+
+### Authentication - PROD
+POST https://func-librarycop.azurewebsites.net/api/authenticate?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==
+Content-Type: application/json
+
+{
+   "Username": "me",
+   "Password": "yes, please"
+}
