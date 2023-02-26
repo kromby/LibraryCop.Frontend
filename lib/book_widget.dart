@@ -27,7 +27,8 @@ class _BookWidgetState extends State<BookWidget> {
   }
 
   Widget getBookInfo(String isbn) {
-    ISBNLookupInteractor interactor = ISBNLookupInteractor(isbn: isbn);
+    ISBNLookupInteractor interactor =
+        ISBNLookupInteractor(apiPath: '', apiCode: '', isbn: isbn);
     var book = interactor.getBookInformation();
 
     return FutureBuilder<Book>(

@@ -1,8 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:librarycop_frontent/home_widget.dart';
+import 'package:librarycop_frontent/use_cases/authentication_interactor.dart';
+import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
 
 class AuthWidget extends StatelessWidget {
-  const AuthWidget({super.key});
+  final Function() callback;
+
+  const AuthWidget({super.key, required this.callback});
+
+  onTap() async {
+    var interactor = const AuthenticationInteractor(
+        apiPath: 'https://func-librarycop.azurewebsites.net/api',
+        apiCode: 'Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==');
+
+    await interactor.authenticate('username', 'password').then((jwt) {
+      JWTInteractor().save(jwt);
+      callback();
+    }).onError((error, stackTrace) {
+      print(error);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -91,12 +108,13 @@ class AuthWidget extends StatelessWidget {
                           const SizedBox(height: 35),
                           GestureDetector(
                             onTap: () {
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) =>
-                                          const HomeWidget(title: 'Bókasapp')));
-                              // builder: (context) => SecondScreen()));
+                              onTap();
+                              // Navigator.push(
+                              //     context,
+                              //     MaterialPageRoute(
+                              //         builder: (context) =>
+                              //             const HomeWidget(title: 'Bókasapp')));
+                              // // builder: (context) => SecondScreen()));
                             },
                             child: Container(
                               decoration: BoxDecoration(

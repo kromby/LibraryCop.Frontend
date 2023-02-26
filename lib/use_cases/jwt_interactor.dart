@@ -5,35 +5,42 @@ import 'package:jwt_decoder/jwt_decoder.dart';
 class JWTInteractor {
   final String JWTLocation = 'JWT';
 
-  bool isValid() {
+  Future<bool> isValid() async {
     const storage = FlutterSecureStorage();
 
-    storage.read(key: JWTLocation).then((jwt) {
-      if (jwt == null) return false;
+    print('Smuuu');
 
-      if (jwt.length < 20) return false;
+    bool result = false;
 
-      Map<String, dynamic> decodedToken = JwtDecoder.decode(jwt);
+    String? jwt = await storage.read(key: JWTLocation);
 
-      int expirationTimestamp = decodedToken['exp'];
-      int currentTimestamp =
-          DateTime.now().millisecondsSinceEpoch ~/ 1000; // Convert to seconds
-      return expirationTimestamp > currentTimestamp;
-    }).onError((error, stackTrace) {
-      return false;
-    });
+    print('Checking JWT');
+    if (jwt == null) return false;
 
-    return false;
+    if (jwt.length < 20) return false;
 
-    // if (jwt == null) return false;
+    print('Decode JWT');
+    Map<String, dynamic> decodedToken = JwtDecoder.decode(jwt);
 
-    // if (jwt.length < 20) return false;
+    int expirationTimestamp = decodedToken['exp'];
+    print('JWT expirationTimestamp: $expirationTimestamp');
+    int currentTimestamp =
+        DateTime.now().millisecondsSinceEpoch ~/ 1000; // Convert to seconds
+    result = expirationTimestamp > currentTimestamp;
+    print('JWT result: $result');
 
-    // Map<String, dynamic> decodedToken = JwtDecoder.decode(jwt);
+    return result;
+  }
 
-    // int expirationTimestamp = decodedToken['exp'];
-    // int currentTimestamp =
-    //     DateTime.now().millisecondsSinceEpoch ~/ 1000; // Convert to seconds
-    // return expirationTimestamp > currentTimestamp;
+  void save(String jwt) {
+    const storage = FlutterSecureStorage();
+
+    storage.write(key: JWTLocation, value: jwt);
+  }
+
+  void delete() async {
+    const storage = FlutterSecureStorage();
+    await storage.delete(key: JWTLocation);
+    print('JWT deleted');
   }
 }
