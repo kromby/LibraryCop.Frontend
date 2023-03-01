@@ -7,8 +7,11 @@ import '../entities/book.dart';
 
 class ISBNLookupInteractor {
   final String isbn;
+  final String apiPath;
+  final String apiCode;
 
-  const ISBNLookupInteractor({required this.isbn});
+  const ISBNLookupInteractor(
+      {required this.apiPath, required this.apiCode, required this.isbn});
 
   Future<Book> getBookInformation() async {
     final response = await http.get(Uri.parse(

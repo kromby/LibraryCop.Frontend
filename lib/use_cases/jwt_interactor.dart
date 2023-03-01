@@ -5,35 +5,41 @@ import 'package:jwt_decoder/jwt_decoder.dart';
 class JWTInteractor {
   final String JWTLocation = 'JWT';
 
-  bool isValid() {
+  Future<bool> isValid() async {
     const storage = FlutterSecureStorage();
 
-    storage.read(key: JWTLocation).then((jwt) {
-      if (jwt == null) return false;
+    bool result = false;
 
-      if (jwt.length < 20) return false;
+    String? jwt = await storage.read(key: JWTLocation);
 
-      Map<String, dynamic> decodedToken = JwtDecoder.decode(jwt);
+    print('[JWTInteractor.isValid()] Checking JWT');
+    if (jwt == null) return false;
 
-      int expirationTimestamp = decodedToken['exp'];
-      int currentTimestamp =
-          DateTime.now().millisecondsSinceEpoch ~/ 1000; // Convert to seconds
-      return expirationTimestamp > currentTimestamp;
-    }).onError((error, stackTrace) {
-      return false;
-    });
+    if (jwt.length < 20) return false;
 
-    return false;
+    print('[JWTInteractor.isValid()] Decode JWT');
+    Map<String, dynamic> decodedToken = JwtDecoder.decode(jwt);
 
-    // if (jwt == null) return false;
+    int expirationTimestamp = decodedToken['exp'];
+    print(
+        '[JWTInteractor.isValid()] JWT expirationTimestamp: $expirationTimestamp');
+    int currentTimestamp =
+        DateTime.now().millisecondsSinceEpoch ~/ 1000; // Convert to seconds
+    result = expirationTimestamp > currentTimestamp;
+    print('[JWTInteractor.isValid()] JWT result: $result');
 
-    // if (jwt.length < 20) return false;
+    return result;
+  }
 
-    // Map<String, dynamic> decodedToken = JwtDecoder.decode(jwt);
+  void save(String jwt) {
+    const storage = FlutterSecureStorage();
 
-    // int expirationTimestamp = decodedToken['exp'];
-    // int currentTimestamp =
-    //     DateTime.now().millisecondsSinceEpoch ~/ 1000; // Convert to seconds
-    // return expirationTimestamp > currentTimestamp;
+    storage.write(key: JWTLocation, value: jwt);
+  }
+
+  void delete() async {
+    const storage = FlutterSecureStorage();
+    await storage.delete(key: JWTLocation);
+    print('[JWTInteractor.delete()] JWT deleted');
   }
 }
