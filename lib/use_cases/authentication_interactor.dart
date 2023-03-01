@@ -25,12 +25,15 @@ class AuthenticationInteractor {
     String jsonData = jsonEncode(data);
 
     final response = await http.post(url, headers: headers, body: jsonData);
+    var statusCode = response.statusCode;
 
-    if (response.statusCode == 200) {
+    if (statusCode == 200) {
       return response.body;
-    } else if (response.statusCode == 404) {
+    } else if (statusCode == 404) {
       return '';
     } else {
+      print(
+          '[AuthenticationInteractor.authenticate(..)] username: $username, status: $statusCode');
       throw Exception('Upp kom villa við að sækja bók');
     }
   }

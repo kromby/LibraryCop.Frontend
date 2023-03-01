@@ -1,23 +1,35 @@
 import 'package:flutter/material.dart';
-import 'package:librarycop_frontent/home_widget.dart';
 import 'package:librarycop_frontent/use_cases/authentication_interactor.dart';
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
 
-class AuthWidget extends StatelessWidget {
+class AuthWidget extends StatefulWidget {
   final Function() callback;
 
   const AuthWidget({super.key, required this.callback});
+
+  @override
+  State<AuthWidget> createState() => _AuthWidgetState();
+}
+
+class _AuthWidgetState extends State<AuthWidget> {
+  final TextEditingController _usernameTextController = TextEditingController();
+  final TextEditingController _passwordTextController = TextEditingController();
 
   onTap() async {
     var interactor = const AuthenticationInteractor(
         apiPath: 'https://func-librarycop.azurewebsites.net/api',
         apiCode: 'Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==');
 
-    await interactor.authenticate('username', 'password').then((jwt) {
+    var username = _usernameTextController.text;
+    print('[_AuthWidgetState.onTap()] username: $username');
+
+    await interactor
+        .authenticate(username, _passwordTextController.text)
+        .then((jwt) {
       JWTInteractor().save(jwt);
-      callback();
+      widget.callback();
     }).onError((error, stackTrace) {
-      print(error);
+      print('[_AuthWidgetState.onTap()] error: $error, username: $username');
     });
   }
 
@@ -28,11 +40,6 @@ class AuthWidget extends StatelessWidget {
           backgroundColor: Colors.white,
           body: Column(
             children: [
-              // Container(
-              //   width: double.infinity,
-              //   height: MediaQuery.of(context).size.height / 3,
-              //   child: Image.asset('lib/images/flutter.png'),
-              // ),
               Expanded(
                 child: Container(
                   width: double.infinity,
@@ -63,9 +70,10 @@ class AuthWidget extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                               color: Colors.black,
                             ),
-                            child: const TextField(
-                              style: TextStyle(color: Colors.white),
-                              decoration: InputDecoration(
+                            child: TextField(
+                              controller: _usernameTextController,
+                              style: const TextStyle(color: Colors.white),
+                              decoration: const InputDecoration(
                                 border: InputBorder.none,
                                 prefixIcon: Icon(
                                   Icons.email,
@@ -91,9 +99,10 @@ class AuthWidget extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                               color: Colors.black,
                             ),
-                            child: const TextField(
-                              style: TextStyle(color: Colors.white),
-                              decoration: InputDecoration(
+                            child: TextField(
+                              controller: _passwordTextController,
+                              style: const TextStyle(color: Colors.white),
+                              decoration: const InputDecoration(
                                 border: InputBorder.none,
                                 prefixIcon: Icon(
                                   Icons.lock,
@@ -109,12 +118,6 @@ class AuthWidget extends StatelessWidget {
                           GestureDetector(
                             onTap: () {
                               onTap();
-                              // Navigator.push(
-                              //     context,
-                              //     MaterialPageRoute(
-                              //         builder: (context) =>
-                              //             const HomeWidget(title: 'Bókasapp')));
-                              // // builder: (context) => SecondScreen()));
                             },
                             child: Container(
                               decoration: BoxDecoration(
