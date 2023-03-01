@@ -11,7 +11,7 @@ class BookDetailWidget extends StatelessWidget {
     return Column(children: [
       if (detail.imageUrl != null) Image.network(detail.imageUrl!, height: 300),
       const SizedBox(height: 20),
-      Text(detail.title, style: Theme.of(context).textTheme.headline5),
+      Text(detail.title, style: Theme.of(context).textTheme.headlineSmall),
       Text(detail.author),
       const SizedBox(height: 20),
       if (detail.description != null) Text(detail.description!),

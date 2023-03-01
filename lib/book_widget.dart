@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:librarycop_frontent/book_operations_widget.dart';
 import 'package:librarycop_frontent/use_cases/isbn_lookup_interactor.dart';
+import 'package:librarycop_frontent/utils/constants.dart';
 
 import 'book_detail_widget.dart';
 import 'entities/book.dart';
@@ -48,8 +49,9 @@ class _BookWidgetState extends State<BookWidget> {
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(15),
-                          color:
-                              _saved ? Colors.amber[600] : Colors.blueGrey[800],
+                          color: _saved
+                              ? Constants().primaryColor
+                              : Colors.blueGrey[800],
                         ),
                         child: Center(
                           child: TextButton(
@@ -73,7 +75,7 @@ class _BookWidgetState extends State<BookWidget> {
             } else {
               return Column(children: [
                 Text('Bók fannst ekki!',
-                    style: Theme.of(context).textTheme.headline5),
+                    style: Theme.of(context).textTheme.headlineSmall),
                 Text('ISBN: ${snapshot.data!.isbn}'),
               ]);
             }

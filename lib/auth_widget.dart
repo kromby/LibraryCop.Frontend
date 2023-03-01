@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:librarycop_frontent/use_cases/authentication_interactor.dart';
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
+import 'package:librarycop_frontent/utils/constants.dart';
 
 class AuthWidget extends StatefulWidget {
   final Function() callback;
@@ -14,14 +15,29 @@ class AuthWidget extends StatefulWidget {
 class _AuthWidgetState extends State<AuthWidget> {
   final TextEditingController _usernameTextController = TextEditingController();
   final TextEditingController _passwordTextController = TextEditingController();
+  String textMessage = '';
+  Constants constants = Constants();
 
   onTap() async {
+    var username = _usernameTextController.text;
+    print('[_AuthWidgetState.onTap()] username: $username');
+
+    if (username.length < 3) {
+      setState(() {
+        textMessage = 'Notendanafn er of stutt.';
+      });
+      return;
+    }
+
+    // if (_passwordTextController.text.length < 3) {
+    //   setState(() {
+    //     textMessage = 'Lykilorð er of stutt';
+    //   });
+    // }
+
     var interactor = const AuthenticationInteractor(
         apiPath: 'https://func-librarycop.azurewebsites.net/api',
         apiCode: 'Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==');
-
-    var username = _usernameTextController.text;
-    print('[_AuthWidgetState.onTap()] username: $username');
 
     await interactor
         .authenticate(username, _passwordTextController.text)
@@ -29,6 +45,9 @@ class _AuthWidgetState extends State<AuthWidget> {
       JWTInteractor().save(jwt);
       widget.callback();
     }).onError((error, stackTrace) {
+      setState(() {
+        textMessage = error.toString();
+      });
       print('[_AuthWidgetState.onTap()] error: $error, username: $username');
     });
   }
@@ -37,15 +56,15 @@ class _AuthWidgetState extends State<AuthWidget> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: constants.backgroundColor,
           body: Column(
             children: [
               Expanded(
                 child: Container(
                   width: double.infinity,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.only(
+                  decoration: BoxDecoration(
+                    color: constants.backgroundColor,
+                    borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(30),
                       topRight: Radius.circular(30),
                     ),
@@ -56,65 +75,60 @@ class _AuthWidgetState extends State<AuthWidget> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          const SizedBox(height: 50),
+                          Text(
                             'Notendanafn',
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(height: 10),
                           Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(12),
-                              color: Colors.black,
+                              color: constants.primaryColor,
                             ),
                             child: TextField(
                               controller: _usernameTextController,
-                              style: const TextStyle(color: Colors.white),
-                              decoration: const InputDecoration(
+                              style: Theme.of(context).textTheme.titleMedium,
+                              decoration: InputDecoration(
                                 border: InputBorder.none,
                                 prefixIcon: Icon(
                                   Icons.email,
-                                  color: Colors.white,
+                                  color: constants.textButtonColor,
                                 ),
                                 hintText: 'Notendanafn',
-                                hintStyle: TextStyle(color: Colors.white),
+                                hintStyle:
+                                    TextStyle(color: constants.textButtonColor),
                               ),
                             ),
                           ),
-                          const SizedBox(height: 15),
-                          const Text(
+                          const SizedBox(height: 30),
+                          Text(
                             'Lykilorð',
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(height: 15),
                           Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(12),
-                              color: Colors.black,
+                              color: constants.primaryColor,
                             ),
                             child: TextField(
                               controller: _passwordTextController,
-                              style: const TextStyle(color: Colors.white),
-                              decoration: const InputDecoration(
+                              style: Theme.of(context).textTheme.titleMedium,
+                              decoration: InputDecoration(
                                 border: InputBorder.none,
                                 prefixIcon: Icon(
                                   Icons.lock,
-                                  color: Colors.white,
+                                  color: constants.textButtonColor,
                                 ),
                                 hintText: 'Lykilorð',
-                                hintStyle: TextStyle(color: Colors.white),
+                                hintStyle:
+                                    TextStyle(color: constants.textButtonColor),
                               ),
                               obscureText: true,
                             ),
                           ),
-                          const SizedBox(height: 35),
+                          const SizedBox(height: 50),
                           GestureDetector(
                             onTap: () {
                               onTap();
@@ -122,23 +136,26 @@ class _AuthWidgetState extends State<AuthWidget> {
                             child: Container(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(30),
-                                color: Colors.black,
+                                color: constants.primaryColor,
                               ),
-                              child: const Center(
+                              child: Center(
                                 child: Padding(
-                                  padding: EdgeInsets.all(10.0),
+                                  padding: const EdgeInsets.all(10.0),
                                   child: Text(
                                     'Innskráning',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 30,
-                                      fontWeight: FontWeight.w500,
-                                    ),
+                                    style:
+                                        Theme.of(context).textTheme.titleLarge,
                                   ),
                                 ),
                               ),
                             ),
                           ),
+                          const SizedBox(height: 50),
+                          Center(
+                              child: Text(
+                            textMessage,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          )),
                         ],
                       ),
                     ),
