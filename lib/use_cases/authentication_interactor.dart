@@ -34,7 +34,7 @@ class AuthenticationInteractor {
     } else {
       print(
           '[AuthenticationInteractor.authenticate(..)] username: $username, status: $statusCode');
-      throw Exception('Upp kom villa við að sækja bók');
+      throw Exception('Upp kom villa í innskráningu');
     }
   }
 }
