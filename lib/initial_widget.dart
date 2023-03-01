@@ -18,11 +18,12 @@ class _InitialWidgetState extends State<InitialWidget> {
 
   _InitialWidgetState() {
     JWTInteractor().isValid().then((value) {
+      print('[_InitialWidgetState._InitialWidgetState()] value: $value');
       _validSession = value;
     });
   }
 
-  void _checkSession() async {
+  Future<bool> _checkSession() async {
     print(
         '[_InitialWidgetState._checkSession()] Before _validSession: $_validSession');
     var result = await JWTInteractor().isValid();
@@ -31,15 +32,24 @@ class _InitialWidgetState extends State<InitialWidget> {
     });
     print(
         '[_InitialWidgetState._checkSession()] After _validSession: $_validSession');
+    return result;
   }
 
   @override
   Widget build(BuildContext context) {
-    return _validSession
-        ? HomeWidget(
-            title: 'Bókasapp',
-            callback: _checkSession,
-          )
-        : AuthWidget(callback: _checkSession);
+    var isValid = JWTInteractor().isValid();
+    print('[_InitialWidgetState.build(..)] isValid: $isValid');
+
+    return FutureBuilder(
+      future: isValid,
+      builder: (context, snapshot) {
+        return snapshot.hasData && snapshot.data!
+            ? HomeWidget(
+                title: 'Bókasapp',
+                callback: _checkSession,
+              )
+            : AuthWidget(callback: _checkSession);
+      },
+    );
   }
 }

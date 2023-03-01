@@ -8,26 +8,25 @@ class JWTInteractor {
   Future<bool> isValid() async {
     const storage = FlutterSecureStorage();
 
-    print('Smuuu');
-
     bool result = false;
 
     String? jwt = await storage.read(key: JWTLocation);
 
-    print('Checking JWT');
+    print('[JWTInteractor.isValid()] Checking JWT');
     if (jwt == null) return false;
 
     if (jwt.length < 20) return false;
 
-    print('Decode JWT');
+    print('[JWTInteractor.isValid()] Decode JWT');
     Map<String, dynamic> decodedToken = JwtDecoder.decode(jwt);
 
     int expirationTimestamp = decodedToken['exp'];
-    print('JWT expirationTimestamp: $expirationTimestamp');
+    print(
+        '[JWTInteractor.isValid()] JWT expirationTimestamp: $expirationTimestamp');
     int currentTimestamp =
         DateTime.now().millisecondsSinceEpoch ~/ 1000; // Convert to seconds
     result = expirationTimestamp > currentTimestamp;
-    print('JWT result: $result');
+    print('[JWTInteractor.isValid()] JWT result: $result');
 
     return result;
   }
@@ -41,6 +40,6 @@ class JWTInteractor {
   void delete() async {
     const storage = FlutterSecureStorage();
     await storage.delete(key: JWTLocation);
-    print('JWT deleted');
+    print('[JWTInteractor.delete()] JWT deleted');
   }
 }
