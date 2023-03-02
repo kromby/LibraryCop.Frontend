@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:librarycop_frontent/use_cases/authentication_interactor.dart';
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
 import 'package:librarycop_frontent/utils/constants.dart';
+import 'package:librarycop_frontent/utils/environment.dart';
 
 class AuthWidget extends StatefulWidget {
   final Function() callback;
+  final Environment env;
 
-  const AuthWidget({super.key, required this.callback});
+  const AuthWidget({super.key, required this.callback, required this.env});
 
   @override
   State<AuthWidget> createState() => _AuthWidgetState();

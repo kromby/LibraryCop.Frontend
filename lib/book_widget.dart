@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:librarycop_frontent/book_operations_widget.dart';
 import 'package:librarycop_frontent/use_cases/isbn_lookup_interactor.dart';
 import 'package:librarycop_frontent/utils/constants.dart';
+import 'package:librarycop_frontent/utils/environment.dart';
 
 import 'book_detail_widget.dart';
 import 'entities/book.dart';
 
 class BookWidget extends StatefulWidget {
   final String isbn;
+  final Environment env;
 
-  const BookWidget({required this.isbn, super.key});
+  const BookWidget({required this.isbn, super.key, required this.env});
 
   @override
   State<BookWidget> createState() => _BookWidgetState();
@@ -43,7 +45,10 @@ class _BookWidgetState extends State<BookWidget> {
                     BookDetailWidget(detail: snapshot.data!.detail),
                     Text('ISBN: ${snapshot.data!.isbn}'),
                     BookOperationsWidget(
-                        operations: snapshot.data!.operations, saved: _saved),
+                        env: widget.env,
+                        isbn: snapshot.data!.isbn,
+                        operations: snapshot.data!.operations,
+                        saved: _saved),
                     Padding(
                       padding: const EdgeInsets.all(20.0),
                       child: Container(

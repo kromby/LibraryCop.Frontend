@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
+import 'package:librarycop_frontent/utils/environment.dart';
 // import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 // import 'package:librarycop_frontent/trending_widget.dart';
 
 import 'book_widget.dart';
 
 class HomeWidget extends StatefulWidget {
-  const HomeWidget({super.key, required this.title, required this.callback});
+  const HomeWidget(
+      {super.key,
+      required this.title,
+      required this.callback,
+      required this.env});
 
   // This widget is the home page of your application. It is stateful, meaning
   // that it has a State object (defined below) that contains fields that affect
@@ -20,6 +25,7 @@ class HomeWidget extends StatefulWidget {
 
   final String title;
   final Function callback;
+  final Environment env;
 
   @override
   State<HomeWidget> createState() => _HomeWidgetState();
@@ -31,9 +37,10 @@ class _HomeWidgetState extends State<HomeWidget> {
   //late Future<Book> book;
 
   void _scanBook() async {
-    _isbn = await FlutterBarcodeScanner.scanBarcode(
-        "#ff6666", "Cancel", false, ScanMode.DEFAULT);
-    // _isbn = '9789979338970';
+    widget.env.qrScannerSupported
+        ? _isbn = await FlutterBarcodeScanner.scanBarcode(
+            "#ff6666", "Cancel", false, ScanMode.DEFAULT)
+        : _isbn = '9789979338970';
 
     setState(() {
       _mainText = '';
@@ -81,7 +88,7 @@ class _HomeWidgetState extends State<HomeWidget> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: <Widget>[
             Text(_mainText),
-            if (_isbn.length > 5) BookWidget(isbn: _isbn),
+            if (_isbn.length > 5) BookWidget(env: widget.env, isbn: _isbn),
             // TrendingWidget(isbn: 'isbn'),
             IconButton(
                 onPressed: _doStuff, icon: const Icon(Icons.access_alarm))

@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:librarycop_frontent/use_cases/library_interactor.dart';
+import 'package:librarycop_frontent/utils/environment.dart';
 
 import 'entities/book_operation.dart';
 
 class BookOperationsWidget extends StatelessWidget {
+  final String isbn;
   final List<BookOperation> operations;
   final bool saved;
+  final Environment env;
 
   const BookOperationsWidget(
-      {required this.operations, required this.saved, super.key});
+      {required this.operations,
+      required this.saved,
+      super.key,
+      required this.isbn,
+      required this.env});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +30,9 @@ class BookOperationsWidget extends StatelessWidget {
             ),
             child: Center(
               child: TextButton(
-                onPressed: _onPressed,
+                onPressed: () {
+                  _onPressed(operation);
+                },
                 child: Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Text(
@@ -41,7 +51,10 @@ class BookOperationsWidget extends StatelessWidget {
     ]);
   }
 
-  void _onPressed() {
+  void _onPressed(BookOperation operation) {
+    print(
+        '[BookOperationsWidget._onPressed(..)] isbn: $isbn operation: $operation');
+    LibraryInteractor(env).addBook(isbn, operation.path!);
     // setState(() {
     //   _saved = _saved ? false : true;
     //   buttonText = _saved ? 'Skila bók' : 'Taka bók';

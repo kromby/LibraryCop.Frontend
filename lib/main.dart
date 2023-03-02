@@ -3,6 +3,7 @@ import 'package:librarycop_frontent/auth_widget.dart';
 import 'package:librarycop_frontent/home_widget.dart';
 import 'package:librarycop_frontent/initial_widget.dart';
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
+import 'package:librarycop_frontent/utils/environment.dart';
 
 void main() {
   runApp(const MyApp());
@@ -20,10 +21,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     // Future<bool> result = _checkSession();
 
-    return const MaterialApp(
+    return MaterialApp(
       title: 'Bókasapp',
       //debugShowCheckedModeBanner: false,
-      home: InitialWidget(),
+      home: InitialWidget(env: Environment()),
       // home: snapshot.hasData && snapshot.data!
       //     ? const HomeWidget(title: 'Bókasapp')
       //     : AuthWidget(callback: _checkSession),
