@@ -55,8 +55,8 @@ class _BookWidgetState extends State<BookWidget> {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(15),
                           color: _saved
-                              ? Constants().primaryColor
-                              : Colors.blueGrey[800],
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.secondary,
                         ),
                         child: Center(
                           child: TextButton(
@@ -65,8 +65,12 @@ class _BookWidgetState extends State<BookWidget> {
                               padding: const EdgeInsets.all(10.0),
                               child: Text(
                                 buttonText,
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: _saved
+                                      ? Theme.of(context).colorScheme.onPrimary
+                                      : Theme.of(context)
+                                          .colorScheme
+                                          .onSecondary,
                                   fontSize: 30,
                                   fontWeight: FontWeight.w500,
                                 ),

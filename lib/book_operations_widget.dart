@@ -26,7 +26,9 @@ class BookOperationsWidget extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
-              color: saved ? Colors.amber[600] : Colors.blueGrey[800],
+              color: saved
+                  ? Theme.of(context).colorScheme.primary
+                  : Theme.of(context).colorScheme.secondary,
             ),
             child: Center(
               child: TextButton(
@@ -37,8 +39,8 @@ class BookOperationsWidget extends StatelessWidget {
                   padding: const EdgeInsets.all(10.0),
                   child: Text(
                     operation.name,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onPrimary,
                       fontSize: 30,
                       fontWeight: FontWeight.w500,
                     ),

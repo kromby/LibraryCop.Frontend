@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:librarycop_frontent/use_cases/authentication_interactor.dart';
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
-import 'package:librarycop_frontent/utils/constants.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
 
 class AuthWidget extends StatefulWidget {
@@ -18,7 +17,6 @@ class _AuthWidgetState extends State<AuthWidget> {
   final TextEditingController _usernameTextController = TextEditingController();
   final TextEditingController _passwordTextController = TextEditingController();
   String textMessage = '';
-  Constants constants = Constants();
 
   onTap() async {
     var username = _usernameTextController.text;
@@ -58,14 +56,14 @@ class _AuthWidgetState extends State<AuthWidget> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-          backgroundColor: constants.backgroundColor,
+          backgroundColor: Theme.of(context).colorScheme.background,
           body: Column(
             children: [
               Expanded(
                 child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: constants.backgroundColor,
+                    color: Theme.of(context).colorScheme.background,
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(30),
                       topRight: Radius.circular(30),
@@ -86,7 +84,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                           Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(12),
-                              color: constants.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                             ),
                             child: TextField(
                               controller: _usernameTextController,
@@ -95,11 +93,14 @@ class _AuthWidgetState extends State<AuthWidget> {
                                 border: InputBorder.none,
                                 prefixIcon: Icon(
                                   Icons.email,
-                                  color: constants.textButtonColor,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
                                 ),
                                 hintText: 'Notendanafn',
-                                hintStyle:
-                                    TextStyle(color: constants.textButtonColor),
+                                hintStyle: TextStyle(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary),
                               ),
                             ),
                           ),
@@ -112,7 +113,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                           Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(12),
-                              color: constants.primaryColor,
+                              color: Theme.of(context).colorScheme.primary,
                             ),
                             child: TextField(
                               controller: _passwordTextController,
@@ -121,11 +122,14 @@ class _AuthWidgetState extends State<AuthWidget> {
                                 border: InputBorder.none,
                                 prefixIcon: Icon(
                                   Icons.lock,
-                                  color: constants.textButtonColor,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
                                 ),
                                 hintText: 'Lykilorð',
-                                hintStyle:
-                                    TextStyle(color: constants.textButtonColor),
+                                hintStyle: TextStyle(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary),
                               ),
                               obscureText: true,
                             ),
@@ -138,7 +142,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                             child: Container(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(30),
-                                color: constants.primaryColor,
+                                color: Theme.of(context).colorScheme.primary,
                               ),
                               child: Center(
                                 child: Padding(

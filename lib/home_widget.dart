@@ -65,7 +65,7 @@ class _HomeWidgetState extends State<HomeWidget> {
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
-        backgroundColor: Colors.orange[400],
+        backgroundColor: Theme.of(context).colorScheme.primary,
       ),
       body: Center(
         // Center is a layout widget. It takes a single child and positions it
@@ -98,7 +98,7 @@ class _HomeWidgetState extends State<HomeWidget> {
       floatingActionButton: FloatingActionButton(
         onPressed: _scanBook,
         tooltip: 'Skanna bók',
-        backgroundColor: Colors.orange[400],
+        backgroundColor: Theme.of(context).colorScheme.primary,
         child: const Icon(Icons.search),
       ), // This trailing comma makes auto-formatting nicer for build methods.
     );
