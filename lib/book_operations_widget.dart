@@ -1,13 +1,24 @@
 import 'package:flutter/material.dart';
 
+import 'package:librarycop_frontent/use_cases/library_interactor.dart';
+import 'package:librarycop_frontent/utils/environment.dart';
+
 import 'entities/book_operation.dart';
 
 class BookOperationsWidget extends StatelessWidget {
+  final String isbn;
   final List<BookOperation> operations;
   final bool saved;
+  final Environment env;
+  final Function callback;
 
   const BookOperationsWidget(
-      {required this.operations, required this.saved, super.key});
+      {required this.operations,
+      required this.saved,
+      super.key,
+      required this.isbn,
+      required this.env,
+      required this.callback});
 
   @override
   Widget build(BuildContext context) {
@@ -18,17 +29,21 @@ class BookOperationsWidget extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
-              color: saved ? Colors.amber[600] : Colors.blueGrey[800],
+              color: saved
+                  ? Theme.of(context).colorScheme.primary
+                  : Theme.of(context).colorScheme.secondary,
             ),
             child: Center(
               child: TextButton(
-                onPressed: _onPressed,
+                onPressed: () {
+                  _onPressed(operation);
+                },
                 child: Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Text(
                     operation.name,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onPrimary,
                       fontSize: 30,
                       fontWeight: FontWeight.w500,
                     ),
@@ -41,7 +56,15 @@ class BookOperationsWidget extends StatelessWidget {
     ]);
   }
 
-  void _onPressed() {
+  void _onPressed(BookOperation operation) {
+    print(
+        '[BookOperationsWidget._onPressed(..)] isbn: $isbn operation: $operation');
+
+    LibraryInteractor(env).addBook(isbn, operation.path!).then((_) {
+      callback('Bók skráð í bókasafnið þitt!');
+    }).onError((error, stackTrace) {
+      callback(error.toString());
+    });
     // setState(() {
     //   _saved = _saved ? false : true;
     //   buttonText = _saved ? 'Skila bók' : 'Taka bók';
