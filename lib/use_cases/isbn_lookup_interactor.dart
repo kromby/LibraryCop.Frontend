@@ -2,20 +2,31 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:librarycop_frontent/entities/book_detail.dart';
+import 'package:librarycop_frontent/utils/environment.dart';
 
 import '../entities/book.dart';
+import 'jwt_interactor.dart';
 
 class ISBNLookupInteractor {
   final String isbn;
-  final String apiPath;
-  final String apiCode;
+  final Environment env;
 
-  const ISBNLookupInteractor(
-      {required this.apiPath, required this.apiCode, required this.isbn});
+  const ISBNLookupInteractor({required this.env, required this.isbn});
 
   Future<Book> getBookInformation() async {
-    final response = await http.get(Uri.parse(
-        'https://func-librarycop.azurewebsites.net/api/books/$isbn?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw=='));
+    final String apiPath = env.apiPath;
+    final String apiCode = env.apiCode;
+    final Uri url = Uri.parse('$apiPath/books/$isbn?code=$apiCode');
+
+    String jwt = await JWTInteractor().get();
+
+    Map<String, String> headers = {
+      'Content-type': 'application/json',
+      'Accept': 'application/json',
+      'X-Custom-Authorization': 'token $jwt'
+    };
+
+    final response = await http.get(url, headers: headers);
 
     if (response.statusCode == 200) {
       return Book.fromJson(jsonDecode(response.body));

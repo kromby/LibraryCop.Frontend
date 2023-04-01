@@ -28,7 +28,7 @@ class AuthenticationInteractor {
     var statusCode = response.statusCode;
 
     if (statusCode == 200) {
-      return response.body;
+      return response.body.replaceAll('"', '');
     } else if (statusCode == 404) {
       return '';
     } else {
