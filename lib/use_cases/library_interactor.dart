@@ -1,4 +1,5 @@
 import 'package:http/http.dart' as http;
+import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
 
 class LibraryInteractor {
@@ -6,14 +7,17 @@ class LibraryInteractor {
 
   LibraryInteractor(this.env);
 
-  void addBook(String isbn, String path) async {
+  Future addBook(String isbn, String path) async {
     final String apiPath = env.apiPath;
     final String apiCode = env.apiCode;
     final url = Uri.parse('$apiPath$path?code=$apiCode');
 
+    String jwt = await JWTInteractor().get();
+
     Map<String, String> headers = {
       'Content-type': 'application/json',
       'Accept': 'application/json',
+      'X-Custom-Authorization': 'token $jwt'
     };
 
     final response = await http.post(url, headers: headers);

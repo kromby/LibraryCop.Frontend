@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:librarycop_frontent/use_cases/library_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
 
@@ -9,13 +10,15 @@ class BookOperationsWidget extends StatelessWidget {
   final List<BookOperation> operations;
   final bool saved;
   final Environment env;
+  final Function callback;
 
   const BookOperationsWidget(
       {required this.operations,
       required this.saved,
       super.key,
       required this.isbn,
-      required this.env});
+      required this.env,
+      required this.callback});
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +59,12 @@ class BookOperationsWidget extends StatelessWidget {
   void _onPressed(BookOperation operation) {
     print(
         '[BookOperationsWidget._onPressed(..)] isbn: $isbn operation: $operation');
-    LibraryInteractor(env).addBook(isbn, operation.path!);
+
+    LibraryInteractor(env).addBook(isbn, operation.path!).then((_) {
+      callback('Bók skráð í bókasafnið þitt!');
+    }).onError((error, stackTrace) {
+      callback(error.toString());
+    });
     // setState(() {
     //   _saved = _saved ? false : true;
     //   buttonText = _saved ? 'Skila bók' : 'Taka bók';

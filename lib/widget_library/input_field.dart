@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+
+class InputField extends StatelessWidget {
+  final String name;
+  final TextEditingController controller;
+  final bool obscureText;
+
+  const InputField(
+      {super.key,
+      required this.name,
+      required this.controller,
+      this.obscureText = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(
+        name,
+        style: Theme.of(context).textTheme.headlineSmall,
+        textAlign: TextAlign.right,
+      ),
+      const SizedBox(height: 10),
+      Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        child: TextField(
+          controller: controller,
+          style: Theme.of(context).textTheme.titleMedium,
+          decoration: InputDecoration(
+            border: InputBorder.none,
+            prefixIcon: Icon(
+              Icons.email,
+              color: Theme.of(context).colorScheme.onPrimary,
+            ),
+            hintText: name,
+            hintStyle:
+                TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+          ),
+          obscureText: obscureText,
+        ),
+      ),
+      const SizedBox(height: 30)
+    ]);
+  }
+}

@@ -1,5 +1,5 @@
 ### LibraryCop - Get Book
-GET http://localhost:7251/api/books/9789979338970
+GET http://localhost:7251/api/books/9789935519191
 ### 9979215747
 
 

@@ -9,11 +9,15 @@ class Environment {
   }
 
   Environment._() {
+    print('[Environment.()] Reading env variables');
+    //dotenv.load(fileName: "LOCAL.env").then((value) {
     dotenv.load(fileName: "PROD.env").then((value) {
       apiPath = dotenv.env["API_PATH"]!;
       apiCode = dotenv.env["API_CODE"]!;
       var qrScannerText = dotenv.env["QR_SCANNER"]!;
-      qrScannerSupported = bool.fromEnvironment(qrScannerText);
+      print('[Environment.()] qrScannerText: $qrScannerText');
+      qrScannerSupported = qrScannerText.toLowerCase() == 'true';
+      print('[Environment.()] qrScannerSupported: $qrScannerSupported');
     });
   }
 
