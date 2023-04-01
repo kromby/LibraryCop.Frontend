@@ -12,6 +12,8 @@ class BookOperationsWidget extends StatelessWidget {
   final Environment env;
   final Function callback;
 
+  static const List<int> supportedOperations = [1];
+
   const BookOperationsWidget(
       {required this.operations,
       required this.saved,
@@ -24,35 +26,36 @@ class BookOperationsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(children: [
       for (var operation in operations)
-        Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15),
-              color: saved
-                  ? Theme.of(context).colorScheme.primary
-                  : Theme.of(context).colorScheme.secondary,
-            ),
-            child: Center(
-              child: TextButton(
-                onPressed: () {
-                  _onPressed(operation);
-                },
-                child: Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Text(
-                    operation.name,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onPrimary,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w500,
+        if (supportedOperations.contains(operation.id))
+          Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(15),
+                color: saved
+                    ? Theme.of(context).colorScheme.primary
+                    : Theme.of(context).colorScheme.secondary,
+              ),
+              child: Center(
+                child: TextButton(
+                  onPressed: () {
+                    _onPressed(operation);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Text(
+                      operation.name,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary,
+                        fontSize: 30,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-        )
+          )
     ]);
   }
 
@@ -60,11 +63,14 @@ class BookOperationsWidget extends StatelessWidget {
     print(
         '[BookOperationsWidget._onPressed(..)] isbn: $isbn operation: $operation');
 
-    LibraryInteractor(env).addBook(isbn, operation.path!).then((_) {
-      callback('Bók skráð í bókasafnið þitt!');
-    }).onError((error, stackTrace) {
-      callback(error.toString());
-    });
+    if (operation.id == 1) /* Skrá bók - Register book */ {
+      LibraryInteractor(env).addBook(isbn, operation.path!).then((_) {
+        callback('Bók skráð í bókasafnið þitt!');
+      }).onError((error, stackTrace) {
+        callback(error.toString());
+      });
+    } else if (operation.id == 2) /* Taka út - borrow */ {}
+
     // setState(() {
     //   _saved = _saved ? false : true;
     //   buttonText = _saved ? 'Skila bók' : 'Taka bók';

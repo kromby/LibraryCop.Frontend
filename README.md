@@ -1,6 +1,8 @@
-# librarycop_frontend
+# LibraryCop Flutter Front-End
 
-A new Flutter project.
+![Bókasapp logo](assets/logo.png)
+
+A Flutter front-end for the app Bókasapp. The back-end is located in another repository.
 
 ## Getting Started
 
