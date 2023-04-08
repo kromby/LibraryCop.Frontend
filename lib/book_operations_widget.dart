@@ -12,7 +12,7 @@ class BookOperationsWidget extends StatelessWidget {
   final Environment env;
   final Function callback;
 
-  static const List<int> supportedOperations = [1];
+  static const List<int> supportedOperations = [1, 2, 3];
 
   const BookOperationsWidget(
       {required this.operations,
@@ -63,13 +63,27 @@ class BookOperationsWidget extends StatelessWidget {
     print(
         '[BookOperationsWidget._onPressed(..)] isbn: $isbn operation: $operation');
 
+    var interactor = LibraryInteractor(env);
+
     if (operation.id == 1) /* Skrá bók - Register book */ {
-      LibraryInteractor(env).addBook(isbn, operation.path!).then((_) {
+      interactor.addBook(isbn, operation.method!, operation.path!).then((_) {
         callback('Bók skráð í bókasafnið þitt!');
       }).onError((error, stackTrace) {
         callback(error.toString());
       });
-    } else if (operation.id == 2) /* Taka út - borrow */ {}
+    } else if (operation.id == 2) /* Taka út - borrow */ {
+      interactor.borrowBook(isbn, operation.method!, operation.path!).then((_) {
+        callback('Þú er með bók lánaða, passaðu hana!');
+      }).onError((error, stackTrace) {
+        callback(error.toString());
+      });
+    } else if (operation.id == 3) /* Skila - return */ {
+      interactor.borrowBook(isbn, operation.method!, operation.path!).then((_) {
+        callback('Takk fyrir að skila bókinni!');
+      }).onError((error, stackTrace) {
+        callback(error.toString());
+      });
+    }
 
     // setState(() {
     //   _saved = _saved ? false : true;

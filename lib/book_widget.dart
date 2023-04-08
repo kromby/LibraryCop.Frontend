@@ -47,7 +47,8 @@ class _BookWidgetState extends State<BookWidget> {
                   title: const Text('Bókasapp'),
                   backgroundColor: Theme.of(context).colorScheme.primary,
                 ),
-                body: Column(
+                body: Center(
+                  child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       BookDetailWidget(detail: snapshot.data!.detail),
@@ -61,40 +62,9 @@ class _BookWidgetState extends State<BookWidget> {
                         saved: _saved,
                         callback: _updateMessage,
                       ),
-                      // Padding(
-                      //   padding: const EdgeInsets.all(20.0),
-                      //   child: Container(
-                      //     decoration: BoxDecoration(
-                      //       borderRadius: BorderRadius.circular(15),
-                      //       color: _saved
-                      //           ? Theme.of(context).colorScheme.primary
-                      //           : Theme.of(context).colorScheme.secondary,
-                      //     ),
-                      //     child: Center(
-                      //       child: TextButton(
-                      //         onPressed: _onPressed,
-                      //         child: Padding(
-                      //           padding: const EdgeInsets.all(10.0),
-                      //           child: Text(
-                      //             buttonText,
-                      //             style: TextStyle(
-                      //               color: _saved
-                      //                   ? Theme.of(context)
-                      //                       .colorScheme
-                      //                       .onPrimary
-                      //                   : Theme.of(context)
-                      //                       .colorScheme
-                      //                       .onSecondary,
-                      //               fontSize: 30,
-                      //               fontWeight: FontWeight.w500,
-                      //             ),
-                      //           ),
-                      //         ),
-                      //       ),
-                      //     ),
-                      //   ),
-                      // )
-                    ]),
+                    ],
+                  ),
+                ),
               );
             } else {
               return Column(children: [

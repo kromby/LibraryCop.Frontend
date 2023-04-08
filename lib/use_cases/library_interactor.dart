@@ -1,34 +1,55 @@
 import 'package:http/http.dart' as http;
+import 'package:http/http.dart';
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
 
 class LibraryInteractor {
   final Environment env;
+  late String apiPath;
+  late String apiCode;
+  late Map<String, String> defaultHeaders;
 
-  LibraryInteractor(this.env);
+  LibraryInteractor(this.env) {
+    apiPath = env.apiPath;
+    apiCode = env.apiCode;
+  }
 
-  Future addBook(String isbn, String path) async {
-    final String apiPath = env.apiPath;
-    final String apiCode = env.apiCode;
-    final url = Uri.parse('$apiPath$path?code=$apiCode');
-
+  Future<void> _initializeDefaultHeaders() async {
     String jwt = await JWTInteractor().get();
-
-    Map<String, String> headers = {
+    defaultHeaders = {
       'Content-type': 'application/json',
       'Accept': 'application/json',
       'X-Custom-Authorization': 'token $jwt'
     };
+  }
 
-    final response = await http.post(url, headers: headers);
+  Future addBook(String isbn, String method, String path) async {
+    await executeSimpleRequest(path, method, isbn);
+  }
+
+  Future borrowBook(String isbn, String method, String path) async {
+    await executeSimpleRequest(path, method, isbn);
+  }
+
+  Future<void> executeSimpleRequest(
+      String path, String method, String isbn) async {
+    await _initializeDefaultHeaders();
+    final url = Uri.parse('$apiPath$path?code=$apiCode');
+
+    Response response;
+    if (method.toLowerCase() == 'post') {
+      response = await http.post(url, headers: defaultHeaders);
+    } else if (method.toLowerCase() == 'put') {
+      response = await http.put(url, headers: defaultHeaders);
+    } else {
+      throw Exception('Method \'$method\' not supported');
+    }
     var statusCode = response.statusCode;
 
-    if (statusCode == 201) {
-      // Read body
-      var temp = response.body;
-    } else {
+    if (statusCode != 201 && statusCode != 200) {
       print('[LibraryInteractor.addBook(..)] isbn: $isbn, status: $statusCode');
-      throw Exception('Upp kom villa í innskráningu');
+      // TODO: create a translation mechanism
+      throw Exception('Það kom upp villa');
     }
   }
 }
