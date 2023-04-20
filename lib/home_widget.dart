@@ -23,7 +23,8 @@ class HomeWidget extends StatefulWidget {
 }
 
 class _HomeWidgetState extends State<HomeWidget> {
-  final String _mainText = 'Ýttu á stækkunarglerið til þess að skanna bók';
+  final String _mainText =
+      'Ýttu á takkann neðst fyrir miðju til þess að skanna bók';
 
   void _scanBook(BuildContext context) {
     String isbn = '';
@@ -90,7 +91,40 @@ class _HomeWidgetState extends State<HomeWidget> {
         },
         tooltip: 'Skanna bók',
         backgroundColor: Theme.of(context).colorScheme.primary,
-        child: const Icon(Icons.search),
+        child: const Icon(Icons.qr_code_scanner),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: BottomAppBar(
+        shape: const CircularNotchedRectangle(),
+        color: Theme.of(context).colorScheme.primary,
+        child: IconTheme(
+          data: IconThemeData(color: Theme.of(context).colorScheme.onPrimary),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () {},
+                icon: const Icon(Icons.library_books),
+                tooltip: 'Skoða bókasafn',
+              ),
+              IconButton(
+                onPressed: () {},
+                icon: const Icon(Icons.favorite),
+                tooltip: 'Skoða óskalista',
+              ),
+              const Spacer(),
+              IconButton(
+                onPressed: () {},
+                icon: const Icon(Icons.person),
+                tooltip: 'Leita eftir höfundi',
+              ),
+              IconButton(
+                onPressed: () {},
+                icon: const Icon(Icons.book),
+                tooltip: 'Leita eftir bók',
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

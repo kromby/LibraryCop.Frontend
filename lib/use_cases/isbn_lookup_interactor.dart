@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:librarycop_frontent/entities/book_detail.dart';
+import 'package:librarycop_frontent/entities/book_state.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
 
 import '../entities/book.dart';
@@ -35,7 +36,12 @@ class ISBNLookupInteractor {
           isbn: isbn,
           publisher: '',
           detail: const BookDetail(title: '', author: ''),
-          operations: List.empty());
+          operations: List.empty(),
+          state: BookState(
+              state: 0,
+              stateName: 'Ekki til í bókasafni',
+              lastChanged: DateTime.now(),
+              lastChangedBy: ''));
     } else {
       throw Exception('Upp kom villa við að sækja bók');
     }

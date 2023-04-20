@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:librarycop_frontent/book_operations_widget.dart';
+import 'package:librarycop_frontent/book_state_widget.dart';
 import 'package:librarycop_frontent/use_cases/isbn_lookup_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
 
@@ -55,6 +56,9 @@ class _BookWidgetState extends State<BookWidget> {
                       Text('ISBN: ${snapshot.data!.isbn}'),
                       Text(_message,
                           style: Theme.of(context).textTheme.titleLarge),
+                      BookStateWidget(
+                          isbn: snapshot.data!.isbn,
+                          state: snapshot.data!.state),
                       BookOperationsWidget(
                         env: widget.env,
                         isbn: snapshot.data!.isbn,
