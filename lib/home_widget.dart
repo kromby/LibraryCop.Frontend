@@ -1,6 +1,7 @@
 import 'package:basic_utils/basic_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
+import 'package:librarycop_frontent/search_widget.dart';
 
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
@@ -68,21 +69,24 @@ class _HomeWidgetState extends State<HomeWidget> {
         title: Text(widget.title),
         backgroundColor: Theme.of(context).colorScheme.primary,
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: <Widget>[
-            const SizedBox(height: 20),
-            Image.asset(
-              'assets/logo.png',
-              width: 250,
-            ),
-            const SizedBox(height: 20),
-            Text(_mainText),
-            const SizedBox(height: 100),
-            IconButton(
-                onPressed: _doStuff, icon: const Icon(Icons.access_alarm))
-          ],
+      body: SingleChildScrollView(
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: <Widget>[
+              const SizedBox(height: 10),
+              Image.asset(
+                'assets/logo.png',
+                width: 100,
+              ),
+              const SizedBox(height: 10),
+              Text(_mainText),
+              const SizedBox(height: 10),
+              SearchWidget(
+                env: widget.env,
+              ),
+            ],
+          ),
         ),
       ),
       floatingActionButton: FloatingActionButton(
@@ -101,27 +105,26 @@ class _HomeWidgetState extends State<HomeWidget> {
           data: IconThemeData(color: Theme.of(context).colorScheme.onPrimary),
           child: Row(
             children: [
-              IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.library_books),
-                tooltip: 'Skoða bókasafn',
-              ),
-              IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.favorite),
-                tooltip: 'Skoða óskalista',
-              ),
+              // IconButton(
+              //   onPressed: () {},
+              //   icon: const Icon(Icons.library_books),
+              //   tooltip: 'Skoða bókasafn',
+              // ),
+              // IconButton(
+              //   onPressed: () {},
+              //   icon: const Icon(Icons.favorite),
+              //   tooltip: 'Skoða óskalista',
+              // ),
               const Spacer(),
               IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.person),
-                tooltip: 'Leita eftir höfundi',
+                onPressed: _doStuff,
+                icon: const Icon(Icons.logout),
               ),
-              IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.book),
-                tooltip: 'Leita eftir bók',
-              ),
+              // IconButton(
+              //   onPressed: () {},
+              //   icon: const Icon(Icons.book),
+              //   tooltip: 'Leita eftir bók',
+              // ),
             ],
           ),
         ),

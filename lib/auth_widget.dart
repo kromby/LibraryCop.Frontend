@@ -68,11 +68,14 @@ class _AuthWidgetState extends State<AuthWidget> {
                       children: [
                         const SizedBox(height: 50),
                         InputField(
-                            name: 'Notendanafn',
-                            controller: _usernameTextController),
+                          name: 'Notendanafn',
+                          controller: _usernameTextController,
+                          icon: Icons.email,
+                        ),
                         InputField(
                           name: 'Lykilorð',
                           controller: _passwordTextController,
+                          icon: Icons.password,
                           obscureText: true,
                         ),
                         const SizedBox(height: 20),

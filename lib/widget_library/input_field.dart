@@ -3,20 +3,23 @@ import 'package:flutter/material.dart';
 class InputField extends StatelessWidget {
   final String name;
   final TextEditingController controller;
+  final IconData icon;
   final bool obscureText;
 
-  const InputField(
-      {super.key,
-      required this.name,
-      required this.controller,
-      this.obscureText = false});
+  const InputField({
+    super.key,
+    required this.name,
+    required this.controller,
+    required this.icon,
+    this.obscureText = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(
         name,
-        style: Theme.of(context).textTheme.headlineSmall,
+        style: Theme.of(context).textTheme.titleLarge,
         textAlign: TextAlign.right,
       ),
       const SizedBox(height: 10),
@@ -31,7 +34,7 @@ class InputField extends StatelessWidget {
           decoration: InputDecoration(
             border: InputBorder.none,
             prefixIcon: Icon(
-              Icons.email,
+              icon,
               color: Theme.of(context).colorScheme.onPrimary,
             ),
             hintText: name,
