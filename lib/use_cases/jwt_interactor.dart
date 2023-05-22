@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 
@@ -6,7 +5,7 @@ class JWTInteractor {
   final String JWTLocation = 'JWT';
 
   Future<bool> isValid() async {
-    const storage = FlutterSecureStorage();
+    // const storage = FlutterSecureStorage();
 
     bool result = false;
 

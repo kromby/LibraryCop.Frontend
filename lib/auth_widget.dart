@@ -84,6 +84,7 @@ class _AuthWidgetState extends State<AuthWidget> {
                             onTap();
                           },
                           child: Container(
+                            height: 50,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(30),
                               color: Theme.of(context).colorScheme.primary,

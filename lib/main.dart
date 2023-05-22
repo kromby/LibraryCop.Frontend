@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
               onError: Colors.white,
               surface: Colors.white,
               onSurface: Colors.black)),
-      //debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: false,
       home: InitialWidget(env: Environment()),
     );
   }

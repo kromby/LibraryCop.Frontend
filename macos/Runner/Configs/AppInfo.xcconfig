@@ -8,7 +8,7 @@
 PRODUCT_NAME = librarycop_frontend
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.librarycopFrontend
+PRODUCT_BUNDLE_IDENTIFIER = org.hress.librarycopFrontend
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2022 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2023 org.hress. All rights reserved.

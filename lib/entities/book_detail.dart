@@ -1,5 +1,3 @@
-import 'package:librarycop_frontent/entities/book_operation.dart';
-
 class BookDetail {
   final String title;
   final String author;

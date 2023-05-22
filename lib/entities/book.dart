@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:librarycop_frontent/entities/book_detail.dart';
 import 'package:librarycop_frontent/entities/book_operation.dart';
 import 'package:librarycop_frontent/entities/book_state.dart';

@@ -30,7 +30,12 @@ class ISBNLookupInteractor {
     final response = await http.get(url, headers: headers);
 
     if (response.statusCode == 200) {
-      return Book.fromJson(jsonDecode(response.body));
+      try {
+        return Book.fromJson(jsonDecode(response.body));
+      } on Exception catch (e) {
+        print(e);
+        throw Exception('Upp kom villa við að lesa bók');
+      }
     } else if (response.statusCode == 404) {
       return Book(
           isbn: isbn,
