@@ -30,7 +30,7 @@ jobs:
 
   build:
     name: Create Android Build
-#    needs: version
+    needs: version
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
