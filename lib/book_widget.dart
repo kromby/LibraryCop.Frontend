@@ -19,7 +19,7 @@ class BookWidget extends StatefulWidget {
 }
 
 class _BookWidgetState extends State<BookWidget> {
-  bool _saved = false;
+  final bool _saved = false;
   //String buttonText = 'Taka bók út';
   String _message = '';
 

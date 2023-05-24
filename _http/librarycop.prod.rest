@@ -1,0 +1,12 @@
+### LibraryCop
+GET https://func-librarycop.azurewebsites.net/api/books/9789979332817?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==
+
+### Authentication
+POST https://func-librarycop.azurewebsites.net/api/authenticate?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==
+Content-Type: application/json
+Access-Control-Allow-Origin: true
+
+{
+   "Username": "me",
+   "Password": "yes, please"
+}

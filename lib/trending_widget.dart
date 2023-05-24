@@ -9,7 +9,7 @@ class TrendingWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text('Vinsælt núna', style: Theme.of(context).textTheme.headline4),
+        Text('Vinsælt núna', style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 20),
         Row(
           children: [
@@ -26,7 +26,7 @@ class TrendingWidget extends StatelessWidget {
               children: [
                 Text(
                   'Tölvuskrýmslið',
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const Text('Sigrún Eldjárn'),
                 const Text('Lánuð 5 sinnum síðustu 7 daga'),
@@ -50,7 +50,7 @@ class TrendingWidget extends StatelessWidget {
             Column(
               children: [
                 Text('Sá hlær best...! sagði pabbi',
-                    style: Theme.of(context).textTheme.headline6),
+                    style: Theme.of(context).textTheme.titleLarge),
                 const Text('Bergström, Gunilla'),
                 const Text('Lánuð 3 sinnum síðustu 7 daga'),
                 const Text('Skoðuð 18 sinnum síðustu 7 daga'),
@@ -73,7 +73,7 @@ class TrendingWidget extends StatelessWidget {
             Column(
               children: [
                 Text('Allir eru með rass',
-                    style: Theme.of(context).textTheme.headline6),
+                    style: Theme.of(context).textTheme.titleLarge),
                 const Text('Fiske, Anna'),
                 const Text('Lánuð 2 sinnum síðustu 7 daga'),
                 const Text('Skoðuð 14 sinnum síðustu 7 daga'),
@@ -95,7 +95,7 @@ class TrendingWidget extends StatelessWidget {
             const SizedBox(width: 10),
             Column(
               children: [
-                Text('Vertu þú!', style: Theme.of(context).textTheme.headline6),
+                Text('Vertu þú!', style: Theme.of(context).textTheme.titleLarge),
                 const Text('Ingileif Friðriksdóttir'),
                 const Text('Lánuð 2 sinnum síðustu 7 daga'),
                 const Text('Skoðuð 10 sinnum síðustu 7 daga'),
