@@ -23,7 +23,7 @@ jobs:
         run: echo ${{ steps.gitversion.outputs.nuGetVersion  }} > version.txt
       # 4
       - name: Upload version.txt
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v3
         with:
           name: gitversion
           path: version.txt
@@ -38,7 +38,7 @@ jobs:
 
       # 2   
       - name: Get version.txt
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v3
         with:
           name: gitversion
       # 3
@@ -60,7 +60,14 @@ jobs:
         with:
           fileName: upload-keystore.jks
           encodedString: ${{ secrets.KEYSTORE_BASE64 }}   
-          
+
+      - name: Create PROD.env
+        run: |
+            echo "API_PATH=\"https://func-librarycop.azurewebsites.net\"" > PROD.env
+            echo "API_CODE=\"${{ secrets.API_CODE }}\"" >> PROD.env
+            echo "" >> PROD.env
+            echo "QR_SCANNER=true" >> PROD.env             
+
       - name: Create key.properties
         run: |
             echo "storeFile=${{ steps.android_keystore.outputs.filePath }}" > android/key.properties
