@@ -63,8 +63,8 @@ jobs:
 
       - name: Create PROD.env
         run: |
-            echo "API_PATH=\"https://func-librarycop.azurewebsites.net\"" > PROD.env
-            echo "API_CODE=\"${{ secrets.API_CODE }}\"" >> PROD.env
+            echo "API_PATH=https://func-librarycop.azurewebsites.net/api" > PROD.env
+            echo "API_CODE=${{ secrets.API_CODE }}" >> PROD.env
             echo "" >> PROD.env
             echo "QR_SCANNER=true" >> PROD.env             
 
