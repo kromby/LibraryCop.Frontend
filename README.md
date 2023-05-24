@@ -18,17 +18,17 @@ For help getting started with Flutter development, view the
 samples, guidance on mobile development, and a full API reference.
 
 ## Configuration
-For local config two files must be create LOCAL.env and PROD.env.
+For local config PROD.env must be created in the root.
 
-They need to contain the following key/value pairs.
+The following key/value pairs are required.
 - API_PATH (string) - path to Azure function
-- API_CODE (string) - only required in PROD.env
+- API_CODE (string) - only required for production
 - QR_SCANNER (boolean) - enable or disable, if disabled a default book will be shown
 
-Example for LOCAL.env
+Example for local config
 ```
-API_PATH="http://localhost:5358"
-API_CODE=""
+API_PATH=http://localhost:7251
+API_CODE=
 
 QR_SCANNER=true
 ```

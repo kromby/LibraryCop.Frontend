@@ -30,7 +30,7 @@ class AuthenticationInteractor {
     if (statusCode == 200) {
       return response.body.replaceAll('"', '');
     } else if (statusCode == 404) {
-      return '';
+      return 'Notendanafn og/eða lykilorð ekki rétt';
     } else {
       print(
           '[AuthenticationInteractor.authenticate(..)] username: $username, status: $statusCode');

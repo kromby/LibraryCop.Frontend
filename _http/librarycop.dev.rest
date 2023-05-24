@@ -16,10 +16,10 @@ PUT http://localhost:7251/api/libraries/books/9789979347514
 X-Custom-Authorization: token eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YzQ3MmYyZS1mYzA4LTQ1NzUtOGZjOC0zNGJmMTNjZTBkZTAiLCJqdGkiOiIyMTBiMGU0Ny1kMGZjLTQ5OWEtODU3ZC1mZTU2MDYyNTQyMjciLCJpYXQiOjE2ODA4ODA4NTksIm5hbWUiOiJCbMOhaWtqYXJuaSIsImxpYnJhcnkiOiI3OWRlZTg3Mi1hNGU4LTRkOTQtOGM5ZC00YmRjZmIwYmM2MzkiLCJleHAiOjE2ODA4OTUyNTksImlzcyI6IkxpYnJhcnlDb3AiLCJhdWQiOiJCb2thc2FwcCJ9.PzwdcAcRZEO_eXIYXz_TCs0SHPbGAfWUODEfB0XpXsE
 
 ### Authentication
-POST http://localhost:7251/api/authenticate
+POST http://localhost:7251/api/authenticate?code=
 Content-Type: application/json
 
 {
-   "Username": "",
-   "Password": ""
+   "Username": "kromby",
+   "Password": "1979gk"
 }
