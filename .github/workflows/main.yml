@@ -130,8 +130,6 @@ jobs:
             echo "${{ secrets.GOOGLE_SERVICES_JSON }}" > android/app/google-services.json
             echo "${{ secrets.FIREBASE_APP_ID_FILE_JSON }}" > ios/firebase_app_id_file.json           
             echo "${{ secrets.FIREBASE_APP_ID_FILE_JSON }}" > macos/firebase_app_id_file.json
-            echo "${{ secrets.GOOGLESERVICE_INFO_PLIST }}" > ios/runner/GoogleService-Info.plist           
-            echo "${{ secrets.GOOGLESERVICE_INFO_PLIST }}" > macos/runner/GoogleService-Info.plist
 
       - uses: actions/setup-java@v3
         with:
