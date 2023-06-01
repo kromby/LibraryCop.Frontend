@@ -49,24 +49,26 @@ class _BookWidgetState extends State<BookWidget> {
                   backgroundColor: Theme.of(context).colorScheme.primary,
                 ),
                 body: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      BookDetailWidget(detail: snapshot.data!.detail),
-                      Text('ISBN: ${snapshot.data!.isbn}'),
-                      Text(_message,
-                          style: Theme.of(context).textTheme.titleLarge),
-                      BookStateWidget(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        BookDetailWidget(detail: snapshot.data!.detail),
+                        Text('ISBN: ${snapshot.data!.isbn}'),
+                        Text(_message,
+                            style: Theme.of(context).textTheme.titleLarge),
+                        BookStateWidget(
+                            isbn: snapshot.data!.isbn,
+                            state: snapshot.data!.state),
+                        BookOperationsWidget(
+                          env: widget.env,
                           isbn: snapshot.data!.isbn,
-                          state: snapshot.data!.state),
-                      BookOperationsWidget(
-                        env: widget.env,
-                        isbn: snapshot.data!.isbn,
-                        operations: snapshot.data!.operations,
-                        saved: _saved,
-                        callback: _updateMessage,
-                      ),
-                    ],
+                          operations: snapshot.data!.operations,
+                          saved: _saved,
+                          callback: _updateMessage,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               );

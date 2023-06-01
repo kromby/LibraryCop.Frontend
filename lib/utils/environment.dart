@@ -17,12 +17,28 @@ class Environment {
       var qrScannerText = dotenv.env["QR_SCANNER"]!;
       qrScannerSupported = qrScannerText.toLowerCase() == 'true';
       print('[Environment.()] qrScannerSupported: $qrScannerSupported');
+
+      firebaseApiKeyWeb = dotenv.env["FIREBASE_API_KEY_WEB"]!;
+      firebaseApiKeyAndroid = dotenv.env["FIREBASE_API_KEY_ANDROID"]!;
+      firebaseApiKeyIos = dotenv.env["FIREBASE_API_KEY_IOS"]!;
+      firebaseAppID = dotenv.env["FIREBASE_APP_ID"]!;
+      firebaseMessagingSenderID = dotenv.env["FIREBASE_MSG_SENDER_ID"]!;
+      firebaseProjectID = dotenv.env["FIREBASE_PROJECT_ID"]!;
+      firebaseMeasurementID = dotenv.env["FIREBASE_MEASUREMENT_ID"]!;
     });
   }
 
   late final String apiPath;
   late final String apiCode;
   late final bool qrScannerSupported;
+
+  late final String firebaseApiKeyWeb;
+  late final String firebaseApiKeyAndroid;
+  late final String firebaseApiKeyIos;
+  late final String firebaseAppID;
+  late final String firebaseProjectID;
+  late final String firebaseMessagingSenderID;
+  late final String firebaseMeasurementID;
 
   // Environment() {
   //   dotenv.load(fileName: "PROD.env").then((value) {

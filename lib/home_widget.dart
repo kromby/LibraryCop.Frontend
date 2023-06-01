@@ -110,11 +110,11 @@ class _HomeWidgetState extends State<HomeWidget> {
               //   icon: const Icon(Icons.library_books),
               //   tooltip: 'Skoða bókasafn',
               // ),
-              // IconButton(
-              //   onPressed: () {},
-              //   icon: const Icon(Icons.favorite),
-              //   tooltip: 'Skoða óskalista',
-              // ),
+              IconButton(
+                onPressed: () => throw Exception(),
+                icon: const Icon(Icons.favorite),
+                tooltip: 'Skoða óskalista',
+              ),
               const Spacer(),
               IconButton(
                 onPressed: _doStuff,
