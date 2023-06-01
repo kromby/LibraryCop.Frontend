@@ -125,9 +125,11 @@ jobs:
             echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> android/key.properties
             echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> android/key.properties                 
 
-      - name: Create Firebase files for Anroid, IOS & MacOS
+      - name: Create Firebase files for Android, IOS & MacOS
         run: |
             echo '${{ secrets.GOOGLE_SERVICES_JSON }}' > android/app/google-services.json
+            echo '${{ secrets.FIREBASE_APP_ID_FILE_JSON }}' > ios/firebase_app_id_file.json           
+            echo '${{ secrets.FIREBASE_APP_ID_FILE_JSON }}' > macos/firebase_app_id_file.json
 
 
       - uses: actions/setup-java@v3
