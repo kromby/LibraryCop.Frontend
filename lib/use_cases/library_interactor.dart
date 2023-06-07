@@ -2,9 +2,11 @@ import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
+import 'package:logger/logger.dart';
 
 class LibraryInteractor {
   final Environment env;
+  final Logger log = Logger();
   late String apiPath;
   late String apiCode;
   late Map<String, String> defaultHeaders;
@@ -47,8 +49,7 @@ class LibraryInteractor {
     var statusCode = response.statusCode;
 
     if (statusCode != 201 && statusCode != 200) {
-      print('[LibraryInteractor.addBook(..)] isbn: $isbn, status: $statusCode');
-      // TODO: create a translation mechanism
+      log.e('Unexpected status: $statusCode when adding bok: $isbn');
       throw Exception('Það kom upp villa');
     }
   }

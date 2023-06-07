@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:librarycop_frontent/use_cases/library_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
+import 'package:logger/logger.dart';
 
 import 'entities/book_operation.dart';
 
@@ -11,10 +12,11 @@ class BookOperationsWidget extends StatelessWidget {
   final bool saved;
   final Environment env;
   final Function callback;
+  final Logger log = Logger();
 
   static const List<int> supportedOperations = [1, 2, 3];
 
-  const BookOperationsWidget(
+  BookOperationsWidget(
       {required this.operations,
       required this.saved,
       super.key,
@@ -60,8 +62,8 @@ class BookOperationsWidget extends StatelessWidget {
   }
 
   void _onPressed(BookOperation operation) {
-    print(
-        '[BookOperationsWidget._onPressed(..)] isbn: $isbn operation: $operation');
+    String opName = operation.name;
+    log.d('isbn: $isbn operation: $opName');
 
     var interactor = LibraryInteractor(env);
 

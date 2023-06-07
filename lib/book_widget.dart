@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:firebase_analytics/firebase_analytics.dart';
+
 import 'package:librarycop_frontent/book_operations_widget.dart';
 import 'package:librarycop_frontent/book_state_widget.dart';
 import 'package:librarycop_frontent/use_cases/isbn_lookup_interactor.dart';
@@ -32,9 +34,22 @@ class _BookWidgetState extends State<BookWidget> {
   }
 
   Widget getBookInfo(String isbn) {
+    FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+
     ISBNLookupInteractor interactor =
         ISBNLookupInteractor(env: widget.env, isbn: isbn);
     var book = interactor.getBookInformation();
+
+    book.then((value) {
+      analytics.logViewItem(
+        items: [
+          AnalyticsEventItem(
+            itemId: isbn,
+            itemName: value.detail.title,
+          )
+        ],
+      );
+    });
 
     return FutureBuilder<Book>(
         future: book,

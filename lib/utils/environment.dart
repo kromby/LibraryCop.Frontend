@@ -1,7 +1,9 @@
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:logger/logger.dart';
 
 class Environment {
   static Environment? _instance;
+  final Logger log = Logger();
 
   factory Environment() {
     _instance ??= Environment._();
@@ -9,14 +11,14 @@ class Environment {
   }
 
   Environment._() {
-    print('[Environment.()] Reading env variables');
+    log.d('Reading env variables');
     dotenv.load(fileName: "PROD.env").then((value) {
       apiPath = dotenv.env["API_PATH"]!;
       apiCode = dotenv.env["API_CODE"]!;
-      print('[Environment.()] apiPath: $apiPath');
+      log.d('apiPath: $apiPath');
       var qrScannerText = dotenv.env["QR_SCANNER"]!;
       qrScannerSupported = qrScannerText.toLowerCase() == 'true';
-      print('[Environment.()] qrScannerSupported: $qrScannerSupported');
+      log.d('qrScannerSupported: $qrScannerSupported');
 
       firebaseApiKeyWeb = dotenv.env["FIREBASE_API_KEY_WEB"]!;
       firebaseApiKeyAndroid = dotenv.env["FIREBASE_API_KEY_ANDROID"]!;

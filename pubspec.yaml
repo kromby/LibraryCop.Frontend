@@ -44,6 +44,8 @@ dependencies:
   basic_utils: ^5.5.3
   firebase_crashlytics: ^3.3.2
   firebase_core: ^2.13.1
+  firebase_analytics: ^10.4.2
+  logger: ^1.4.0
 
 
 dev_dependencies:

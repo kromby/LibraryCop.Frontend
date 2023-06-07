@@ -5,6 +5,7 @@ import 'package:librarycop_frontent/search_widget.dart';
 
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
+import 'package:logger/logger.dart';
 
 import 'book_widget.dart';
 
@@ -26,15 +27,14 @@ class HomeWidget extends StatefulWidget {
 class _HomeWidgetState extends State<HomeWidget> {
   final String _mainText =
       'Ýttu á takkann neðst fyrir miðju til þess að skanna bók';
+  final Logger log = Logger();
 
   void _scanBook(BuildContext context) {
     String isbn = '';
 
     var primaryColor = Theme.of(context).colorScheme.primary;
-
     String color = ColorUtils.intToHex(primaryColor.value);
-
-    print('[_HomeWidgetState._scanBook()] color: $color');
+    log.d('color: $color');
 
     if (widget.env.qrScannerSupported) {
       FlutterBarcodeScanner.scanBarcode(

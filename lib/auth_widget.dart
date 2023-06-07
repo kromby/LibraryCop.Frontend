@@ -1,9 +1,11 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 
 import 'package:librarycop_frontent/use_cases/authentication_interactor.dart';
 import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
 import 'package:librarycop_frontent/widget_library/input_field.dart';
+import 'package:logger/logger.dart';
 
 class AuthWidget extends StatefulWidget {
   final Function() callback;
@@ -18,11 +20,11 @@ class AuthWidget extends StatefulWidget {
 class _AuthWidgetState extends State<AuthWidget> {
   final TextEditingController _usernameTextController = TextEditingController();
   final TextEditingController _passwordTextController = TextEditingController();
+  final Logger log = Logger();
   String textMessage = '';
 
   onTap() async {
     var username = _usernameTextController.text;
-    print('[_AuthWidgetState.onTap()] username: $username');
 
     if (username.length < 3) {
       setState(() {
@@ -37,6 +39,9 @@ class _AuthWidgetState extends State<AuthWidget> {
     //   });
     // }
 
+    FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+    analytics.logLogin(loginMethod: 'userpass');
+
     var interactor = AuthenticationInteractor(
         apiPath: widget.env.apiPath, apiCode: widget.env.apiCode);
 
@@ -47,9 +52,9 @@ class _AuthWidgetState extends State<AuthWidget> {
       widget.callback();
     }).onError((error, stackTrace) {
       setState(() {
-        textMessage = error.toString();
+        textMessage = error.toString().replaceFirst('Exception: ', '');
       });
-      print('[_AuthWidgetState.onTap()] error: $error, username: $username');
+      log.e('error: $error, username: $username');
     });
   }
 

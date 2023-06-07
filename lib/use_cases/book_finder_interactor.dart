@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'package:librarycop_frontent/utils/environment.dart';
 
 import 'package:http/http.dart' as http;
+import 'package:logger/logger.dart';
 
 import '../entities/book.dart';
 import 'jwt_interactor.dart';
 
 class BookFinderInteractor {
   final Environment env;
+  final Logger log = Logger();
 
   BookFinderInteractor({required this.env});
 
@@ -32,10 +34,9 @@ class BookFinderInteractor {
       List<Book> books = jsonList.map((e) => (Book.fromJson(e))).toList();
       return books;
     } else {
-      print('[BookFinderInteractor.findBooks] title: "$title"');
       var code = response.statusCode;
-      print('[BookFinderInteractor.findBooks] statusCode: "$code"');
-      print('[BookFinderInteractor.findBooks] JWT: "$jwt"');
+      log.e('Unexpected statusCode: "$code" when looking for title: "$title"');
+      log.d('JWT: "$jwt"');
       throw Exception('Það kom villa við að leita að bók.');
     }
   }

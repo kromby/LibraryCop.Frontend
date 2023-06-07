@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:librarycop_frontent/book_widget.dart';
 import 'package:librarycop_frontent/use_cases/book_finder_interactor.dart';
@@ -17,6 +18,7 @@ class SearchWidget extends StatefulWidget {
 
 class _SearchWidgetState extends State<SearchWidget> {
   final TextEditingController _searchTextController = TextEditingController();
+  final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   List<Book> _books = List.empty();
   // @override
   // void initState() {
@@ -32,17 +34,15 @@ class _SearchWidgetState extends State<SearchWidget> {
 
   void _onTextChanged() {
     String value = _searchTextController.text;
-    print('[_SearchWidgetState._onTextChanged] Text changed: $value');
+
+    analytics.logSearch(searchTerm: value);
 
     if (value.length > 1) {
-      print('[_SearchWidgetState._onTextChanged] Calling API');
       BookFinderInteractor(env: widget.env).findBooks(value).then((value) {
-        print('value: $value');
         setState(() {
           _books = value;
         });
       }).onError((error, stackTrace) {
-        print('[_SearchWidgetState._onTextChanged] error: $error');
         _books = List.empty();
       });
     } else {
@@ -53,6 +53,8 @@ class _SearchWidgetState extends State<SearchWidget> {
   }
 
   void _selectedBook(String isbn) {
+    analytics.logSelectItem(itemListId: isbn);
+
     Navigator.of(context).push(MaterialPageRoute(
         builder: (context) => BookWidget(env: widget.env, isbn: isbn)));
   }
