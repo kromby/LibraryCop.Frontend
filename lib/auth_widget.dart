@@ -1,4 +1,5 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 
 import 'package:librarycop_frontent/use_cases/authentication_interactor.dart';
@@ -40,7 +41,9 @@ class _AuthWidgetState extends State<AuthWidget> {
     // }
 
     FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-    analytics.logLogin(loginMethod: 'userpass');
+    await analytics.logLogin(loginMethod: 'userpass');
+
+    FirebaseCrashlytics crashlytics = FirebaseCrashlytics.instance;
 
     var interactor = AuthenticationInteractor(
         apiPath: widget.env.apiPath, apiCode: widget.env.apiCode);
@@ -54,6 +57,7 @@ class _AuthWidgetState extends State<AuthWidget> {
       setState(() {
         textMessage = error.toString().replaceFirst('Exception: ', '');
       });
+      crashlytics.recordError(error, stackTrace);
       log.e('error: $error, username: $username');
     });
   }

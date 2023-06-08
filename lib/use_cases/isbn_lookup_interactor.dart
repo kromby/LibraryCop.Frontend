@@ -1,9 +1,11 @@
 import 'dart:convert';
 
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:http/http.dart' as http;
 import 'package:librarycop_frontent/entities/book_detail.dart';
 import 'package:librarycop_frontent/entities/book_state.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
+import 'package:logger/logger.dart';
 
 import '../entities/book.dart';
 import 'jwt_interactor.dart';
@@ -18,6 +20,7 @@ class ISBNLookupInteractor {
     final String apiPath = env.apiPath;
     final String apiCode = env.apiCode;
     final Uri url = Uri.parse('$apiPath/books/$isbn?code=$apiCode');
+    final Logger log = Logger();
 
     String jwt = await JWTInteractor().get();
 
@@ -31,12 +34,15 @@ class ISBNLookupInteractor {
 
     if (response.statusCode == 200) {
       try {
+        log.d(response.body);
+        await FirebaseCrashlytics.instance.log(response.body);
         return Book.fromJson(jsonDecode(response.body));
       } on Exception catch (e) {
-        print(e);
+        log.e(e);
         throw Exception('Upp kom villa við að lesa bók');
       }
     } else if (response.statusCode == 404) {
+      log.d('Book $isbn not found');
       return Book(
           isbn: isbn,
           publisher: '',
@@ -48,6 +54,7 @@ class ISBNLookupInteractor {
               lastChanged: DateTime.now(),
               lastChangedBy: ''));
     } else {
+      log.e('Error retrieving book $isbn');
       throw Exception('Upp kom villa við að sækja bók');
     }
   }

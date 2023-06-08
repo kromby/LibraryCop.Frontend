@@ -20,6 +20,6 @@ POST http://localhost:7251/api/authenticate?code=
 Content-Type: application/json
 
 {
-   "Username": "kromby",
-   "Password": "grumpycat"
+   "Username": ".",
+   "Password": "."
 }

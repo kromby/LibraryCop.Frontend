@@ -1,3 +1,4 @@
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -6,6 +7,7 @@ import 'package:librarycop_frontent/book_operations_widget.dart';
 import 'package:librarycop_frontent/book_state_widget.dart';
 import 'package:librarycop_frontent/use_cases/isbn_lookup_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
+import 'package:logger/logger.dart';
 
 import 'book_detail_widget.dart';
 import 'entities/book.dart';
@@ -22,6 +24,7 @@ class BookWidget extends StatefulWidget {
 
 class _BookWidgetState extends State<BookWidget> {
   final bool _saved = false;
+  final Logger log = Logger();
   //String buttonText = 'Taka bók út';
   String _message = '';
 
@@ -35,19 +38,17 @@ class _BookWidgetState extends State<BookWidget> {
 
   Widget getBookInfo(String isbn) {
     FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+    FirebaseCrashlytics crashlytics = FirebaseCrashlytics.instance;
 
     ISBNLookupInteractor interactor =
         ISBNLookupInteractor(env: widget.env, isbn: isbn);
     var book = interactor.getBookInformation();
+    log.d('Book $isbn retrieved');
 
     book.then((value) {
-      analytics.logViewItem(
-        items: [
-          AnalyticsEventItem(
-            itemId: isbn,
-            itemName: value.detail.title,
-          )
-        ],
+      analytics.logSelectItem(
+        itemListId: isbn,
+        itemListName: value.detail.title,
       );
     });
 
@@ -88,14 +89,50 @@ class _BookWidgetState extends State<BookWidget> {
                 ),
               );
             } else {
-              return Column(children: [
-                Text('Bók fannst ekki!',
-                    style: Theme.of(context).textTheme.headlineSmall),
-                Text('ISBN: ${snapshot.data!.isbn}'),
-              ]);
+              crashlytics.log('Book $isbn not found');
+              log.w('Book $isbn not found');
+              return Scaffold(
+                appBar: AppBar(
+                  title: const Text('Bókasapp'),
+                  backgroundColor: Theme.of(context).colorScheme.primary,
+                ),
+                body: Center(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Bók fannst ekki!',
+                            style: Theme.of(context).textTheme.headlineSmall),
+                        Text('ISBN: ${snapshot.data!.isbn}'),
+                      ],
+                    ),
+                  ),
+                ),
+              );
             }
           } else if (snapshot.hasError) {
-            return Text('${snapshot.error}');
+            crashlytics.recordError(snapshot.error, snapshot.stackTrace);
+            log.e('Error retrieving book $isbn, $snapshot');
+            return Scaffold(
+              appBar: AppBar(
+                title: const Text('Bókasapp'),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
+              body: Center(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Upp kom villa!',
+                          style: Theme.of(context).textTheme.headlineSmall),
+                      Text(snapshot.error
+                          .toString()
+                          .replaceFirst('Exception: ', ''))
+                    ],
+                  ),
+                ),
+              ),
+            );
           }
 
           // By default, show a loading spinner.
@@ -108,11 +145,4 @@ class _BookWidgetState extends State<BookWidget> {
       _message = msg;
     });
   }
-
-  // void _onPressed() {
-  //   setState(() {
-  //     _saved = _saved ? false : true;
-  //     buttonText = _saved ? 'Skila bók' : 'Taka bók';
-  //   });
-  // }
 }

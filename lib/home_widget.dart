@@ -40,7 +40,8 @@ class _HomeWidgetState extends State<HomeWidget> {
       FlutterBarcodeScanner.scanBarcode(
               color, "Hætta við", true, ScanMode.BARCODE)
           .then((value) => {
-                if (value.length > 6)
+                if (value.length == 10 ||
+                    (value.length == 13 && value.startsWith('978')))
                   {
                     Navigator.of(context).push(MaterialPageRoute(
                         builder: (context) =>

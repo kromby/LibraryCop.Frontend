@@ -2,10 +2,10 @@
 POST https://www.boksala.is/elastic/boksala_elastic3/_search
  Content-Type: application/json
 
-{"from":0,"size":20,"min_score":6,"query":{"bool":{"should":[{"multi_match":{"query":"9789935454751","fields":["title.normalize"],"boost":10}},{"multi_match":{"query":"9789935454751","type":"phrase","fields":["authors.name"],"boost":5}},{"multi_match":{"query":"9789935454751","type":"most_fields","fuzziness":"AUTO","fields":["title"]}},{"multi_match":{"query":"9789935454751","type":"most_fields","fields":["print_isbn_canonical","eisbn_canonical","sku"],"boost":10}},{"rank_feature":{"field":"book_type_rank","boost":4}}]}}}
+{"from":0,"size":20,"min_score":6,"query":{"bool":{"should":[{"multi_match":{"query":"9789991832647","fields":["title.normalize"],"boost":10}},{"multi_match":{"query":"9789991832647","type":"phrase","fields":["authors.name"],"boost":5}},{"multi_match":{"query":"9789991832647","type":"most_fields","fuzziness":"AUTO","fields":["title"]}},{"multi_match":{"query":"9789991832647","type":"most_fields","fields":["print_isbn_canonical","eisbn_canonical","sku"],"boost":10}},{"rank_feature":{"field":"book_type_rank","boost":4}}]}}}
 
 ### Boksala test - simplified
 POST https://www.boksala.is/elastic/boksala_elastic3/_search
  Content-Type: application/json
 
-{"query":{"bool":{"should":[{"multi_match":{"query":"9789979338970","type":"most_fields","fields":["print_isbn_canonical","eisbn_canonical","sku"]}}]}}}
+{"query":{"bool":{"should":[{"multi_match":{"query":"9789991832647","type":"most_fields","fields":["print_isbn_canonical","eisbn_canonical","sku"]}}]}}}

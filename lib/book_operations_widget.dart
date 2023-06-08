@@ -62,8 +62,8 @@ class BookOperationsWidget extends StatelessWidget {
   }
 
   void _onPressed(BookOperation operation) {
-    String opName = operation.name;
-    log.d('isbn: $isbn operation: $opName');
+    String operationName = operation.name;
+    log.d('isbn: $isbn operation: $operationName');
 
     var interactor = LibraryInteractor(env);
 
