@@ -5,6 +5,7 @@ class InputField extends StatelessWidget {
   final TextEditingController controller;
   final IconData icon;
   final bool obscureText;
+  final TextInputType textInputType;
 
   const InputField({
     super.key,
@@ -12,6 +13,7 @@ class InputField extends StatelessWidget {
     required this.controller,
     required this.icon,
     this.obscureText = false,
+    this.textInputType = TextInputType.text,
   });
 
   @override
@@ -26,10 +28,11 @@ class InputField extends StatelessWidget {
       Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: Theme.of(context).colorScheme.primary,
+          color: Theme.of(context).colorScheme.secondary,
         ),
         child: TextField(
           controller: controller,
+          keyboardType: textInputType,
           style: Theme.of(context).textTheme.titleMedium,
           decoration: InputDecoration(
             border: InputBorder.none,

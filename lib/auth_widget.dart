@@ -75,7 +75,12 @@ class _AuthWidgetState extends State<AuthWidget> {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
-                        const SizedBox(height: 50),
+                        const SizedBox(height: 20),
+                        Image.asset(
+                          'assets/logo.png',
+                          width: 100,
+                        ),
+                        const SizedBox(height: 30),
                         InputField(
                           name: 'Notendanafn',
                           controller: _usernameTextController,

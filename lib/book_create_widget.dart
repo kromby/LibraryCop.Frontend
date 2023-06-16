@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+import 'package:librarycop_frontent/utils/environment.dart';
+import 'package:librarycop_frontent/widget_library/input_field.dart';
+
+class BookCreateWidget extends StatelessWidget {
+  final String isbn;
+  final Environment env;
+  final TextEditingController authorController = TextEditingController();
+  final TextEditingController titleController = TextEditingController();
+  final TextEditingController publisherController = TextEditingController();
+  final TextEditingController yearController = TextEditingController();
+
+  BookCreateWidget({super.key, required this.isbn, required this.env});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Skrá bók'),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            children: [
+              InputField(
+                name: 'Titill bókar',
+                controller: titleController,
+                icon: Icons.book,
+              ),
+              InputField(
+                name: 'Höfundur',
+                controller: authorController,
+                icon: Icons.person,
+              ),
+              InputField(
+                name: 'Útgefandi',
+                controller: publisherController,
+                icon: Icons.publish,
+              ),
+              InputField(
+                name: 'Útgáfuár',
+                controller: yearController,
+                icon: Icons.calendar_month,
+                textInputType: TextInputType.number,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(15),
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  child: Center(
+                    child: TextButton(
+                      onPressed: () {
+                        // Retrieve the entered values
+                        final String author = authorController.text;
+                        final String title = titleController.text;
+                        final String publisher = publisherController.text;
+                        final int year = int.tryParse(yearController.text) ?? 0;
+
+                        // Do something with the entered values
+                        print('Author: $author');
+                        print('Title: $title');
+                        print('Publisher: $publisher');
+                        print('Published Year: $year');
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(5.0),
+                        child: Text(
+                          'Vista',
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            fontSize: 25,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

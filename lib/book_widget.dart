@@ -2,6 +2,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:librarycop_frontent/book_create_widget.dart';
 
 import 'package:librarycop_frontent/book_operations_widget.dart';
 import 'package:librarycop_frontent/book_state_widget.dart';
@@ -104,6 +105,41 @@ class _BookWidgetState extends State<BookWidget> {
                         Text('Bók fannst ekki!',
                             style: Theme.of(context).textTheme.headlineSmall),
                         Text('ISBN: ${snapshot.data!.isbn}'),
+                        const SizedBox(
+                          height: 50,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(20.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15),
+                              color: Theme.of(context).colorScheme.secondary,
+                            ),
+                            child: Center(
+                              child: TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (context) => BookCreateWidget(
+                                          env: widget.env,
+                                          isbn: snapshot.data!.isbn)));
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.all(10.0),
+                                  child: Text(
+                                    'Skrá bók',
+                                    style: TextStyle(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary,
+                                      fontSize: 30,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),

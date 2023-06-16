@@ -49,7 +49,7 @@ class _HomeWidgetState extends State<HomeWidget> {
                   }
               });
     } else {
-      isbn = '9789979651741';
+      isbn = '978993594860100';
     }
 
     if (isbn.isNotEmpty) {
