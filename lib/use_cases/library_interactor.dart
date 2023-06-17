@@ -49,8 +49,8 @@ class LibraryInteractor {
     var statusCode = response.statusCode;
 
     if (statusCode != 201 && statusCode != 200) {
-      log.e('Unexpected status: $statusCode when adding bok: $isbn');
-      throw Exception('Það kom upp villa');
+      log.e('Unexpected status: $statusCode when adding book: $isbn');
+      throw Exception('Það kom upp óvænt villa.');
     }
   }
 }
