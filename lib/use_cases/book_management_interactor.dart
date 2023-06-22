@@ -11,11 +11,11 @@ class BookManagementInteractor {
 
   BookManagementInteractor({required this.env});
 
-  Future<String> saveBook(
-      String title, String author, String publisher, int publishYear) async {
+  Future<String> saveBook(String isbn, String title, String author,
+      String publisher, int publishYear) async {
     final String apiPath = env.apiPath;
     final String apiCode = env.apiCode;
-    final Uri url = Uri.parse('$apiPath/books?code=$apiCode');
+    final Uri url = Uri.parse('$apiPath/books/$isbn?code=$apiCode');
 
     String jwt = await JWTInteractor().get();
 

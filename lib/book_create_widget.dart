@@ -4,6 +4,8 @@ import 'package:librarycop_frontent/utils/environment.dart';
 import 'package:librarycop_frontent/widget_library/input_field.dart';
 import 'package:logger/logger.dart';
 
+import 'book_widget.dart';
+
 class BookCreateWidget extends StatelessWidget {
   final String isbn;
   final Environment env;
@@ -72,9 +74,13 @@ class BookCreateWidget extends StatelessWidget {
                           log.d('Published Year: $year');
 
                           BookManagementInteractor(env: env)
-                              .saveBook(title, author, publisher, year)
+                              .saveBook(isbn, title, author, publisher, year)
                               .then((value) {
                             log.d(value);
+
+                            Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) =>
+                                    BookWidget(env: env, isbn: value)));
                           });
                         }
                       },
