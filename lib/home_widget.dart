@@ -7,6 +7,7 @@ import 'package:librarycop_frontent/use_cases/jwt_interactor.dart';
 import 'package:librarycop_frontent/utils/environment.dart';
 import 'package:logger/logger.dart';
 
+import 'book_create_widget.dart';
 import 'book_widget.dart';
 
 class HomeWidget extends StatefulWidget {
@@ -58,7 +59,7 @@ class _HomeWidgetState extends State<HomeWidget> {
     }
   }
 
-  void _doStuff() async {
+  void _logout() async {
     JWTInteractor().delete();
     widget.callback();
   }
@@ -118,14 +119,19 @@ class _HomeWidgetState extends State<HomeWidget> {
               ),
               const Spacer(),
               IconButton(
-                onPressed: _doStuff,
-                icon: const Icon(Icons.logout),
+                onPressed: () {
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) =>
+                          BookCreateWidget(env: widget.env, isbn: '')));
+                },
+                icon: const Icon(Icons.create),
+                tooltip: 'Leita eftir bók',
               ),
-              // IconButton(
-              //   onPressed: () {},
-              //   icon: const Icon(Icons.book),
-              //   tooltip: 'Leita eftir bók',
-              // ),
+              IconButton(
+                onPressed: _logout,
+                icon: const Icon(Icons.logout),
+                tooltip: 'Útskráning',
+              ),
             ],
           ),
         ),

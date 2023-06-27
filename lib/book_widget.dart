@@ -34,7 +34,17 @@ class _BookWidgetState extends State<BookWidget> {
   @override
   Widget build(BuildContext context) {
     var futureWidget = getBookInfo(widget.isbn);
-    return futureWidget;
+    return Scaffold(
+      appBar: AppBar(
+        // Here we take the value from the MyHomePage object that was created by
+        // the App.build method, and use it to set our appbar title.
+        title: const Text('Bókasapp'),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+      ),
+      body: Center(
+        child: SingleChildScrollView(child: futureWidget),
+      ),
+    );
   }
 
   Widget getBookInfo(String isbn) {
@@ -58,116 +68,78 @@ class _BookWidgetState extends State<BookWidget> {
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             if (snapshot.data!.publisher != '') {
-              return Scaffold(
-                appBar: AppBar(
-                  // Here we take the value from the MyHomePage object that was created by
-                  // the App.build method, and use it to set our appbar title.
-                  title: const Text('Bókasapp'),
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                ),
-                body: Center(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        BookDetailWidget(detail: snapshot.data!.detail),
-                        Text('ISBN: ${snapshot.data!.isbn}'),
-                        Text(_message,
-                            style: Theme.of(context).textTheme.titleLarge),
-                        BookStateWidget(
-                            isbn: snapshot.data!.isbn,
-                            state: snapshot.data!.state),
-                        BookOperationsWidget(
-                          env: widget.env,
-                          isbn: snapshot.data!.isbn,
-                          operations: snapshot.data!.operations,
-                          saved: _saved,
-                          callback: _updateMessage,
-                        ),
-                      ],
-                    ),
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  BookDetailWidget(detail: snapshot.data!.detail),
+                  Text('ISBN: ${snapshot.data!.isbn}'),
+                  Text(_message, style: Theme.of(context).textTheme.titleLarge),
+                  BookStateWidget(
+                      isbn: snapshot.data!.isbn, state: snapshot.data!.state),
+                  BookOperationsWidget(
+                    env: widget.env,
+                    isbn: snapshot.data!.isbn,
+                    operations: snapshot.data!.operations,
+                    saved: _saved,
+                    callback: _updateMessage,
                   ),
-                ),
+                ],
               );
             } else {
               crashlytics.log('Book $isbn not found');
               log.w('Book $isbn not found');
-              return Scaffold(
-                appBar: AppBar(
-                  title: const Text('Bókasapp'),
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                ),
-                body: Center(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Bók fannst ekki!',
-                            style: Theme.of(context).textTheme.headlineSmall),
-                        Text('ISBN: ${snapshot.data!.isbn}'),
-                        const SizedBox(
-                          height: 50,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(20.0),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(15),
-                              color: Theme.of(context).colorScheme.secondary,
-                            ),
-                            child: Center(
-                              child: TextButton(
-                                onPressed: () {
-                                  Navigator.of(context).push(MaterialPageRoute(
-                                      builder: (context) => BookCreateWidget(
-                                          env: widget.env,
-                                          isbn: snapshot.data!.isbn)));
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.all(10.0),
-                                  child: Text(
-                                    'Skrá bók',
-                                    style: TextStyle(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onPrimary,
-                                      fontSize: 30,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ),
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Bók fannst ekki!',
+                      style: Theme.of(context).textTheme.headlineSmall),
+                  Text('ISBN: ${snapshot.data!.isbn}'),
+                  const SizedBox(
+                    height: 50,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(15),
+                        color: Theme.of(context).colorScheme.secondary,
+                      ),
+                      child: Center(
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) => BookCreateWidget(
+                                    env: widget.env,
+                                    isbn: snapshot.data!.isbn)));
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(10.0),
+                            child: Text(
+                              'Skrá bók',
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.onPrimary,
+                                fontSize: 30,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
+                ],
               );
             }
           } else if (snapshot.hasError) {
             crashlytics.recordError(snapshot.error, snapshot.stackTrace);
             log.e('Error retrieving book $isbn, $snapshot');
-            return Scaffold(
-              appBar: AppBar(
-                title: const Text('Bókasapp'),
-                backgroundColor: Theme.of(context).colorScheme.primary,
-              ),
-              body: Center(
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('Upp kom villa!',
-                          style: Theme.of(context).textTheme.headlineSmall),
-                      Text(snapshot.error
-                          .toString()
-                          .replaceFirst('Exception: ', ''))
-                    ],
-                  ),
-                ),
-              ),
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Upp kom villa!',
+                    style: Theme.of(context).textTheme.headlineSmall),
+                Text(snapshot.error.toString().replaceFirst('Exception: ', ''))
+              ],
             );
           }
 

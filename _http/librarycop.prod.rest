@@ -1,12 +1,24 @@
-### LibraryCop
-GET https://func-librarycop.azurewebsites.net/api/books/9789979332817?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==
+@host = func-librarycop.azurewebsites.net
+// ISBN for Búddi Bangsabarn
+@isbn = 9789979582021
 
 ### Authentication
-POST https://func-librarycop.azurewebsites.net/api/authenticate?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==
+# @prompt username
+# @prompt password
+
+# @name login
+POST https://{{host}}/api/authenticate?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==
 Content-Type: application/json
 Access-Control-Allow-Origin: true
 
 {
-   "Username": "me",
-   "Password": "yes, please"
+   "Username": "{{username}}",
+   "Password": "{{password}}"
 }
+
+###
+@token = {{login.response.body.*}}
+
+### LibraryCop
+GET https://{{host}}/api/books/{{isbn}}?code=Wb9ypCEzEOF0oHhyU51OVP4lmbqd6hkN-GAihyOzvCwZAzFu4GmSWw==
+X-Custom-Authorization: token {{token}}
