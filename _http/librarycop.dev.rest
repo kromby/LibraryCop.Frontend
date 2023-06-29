@@ -1,6 +1,8 @@
 @host = localhost:7251
 // ISBN for Búddi Bangsabarn
-@isbn = 9789979582021
+//@isbn = 9789979582021
+// ISBN for book that is out on loan
+@isbn = 9789935300614
 
 ### Authentication
 # @prompt username
@@ -25,7 +27,6 @@ X-Custom-Authorization: token {{token}}
 ### LibraryCop - Get Book
 GET http://{{host}}/api/books/{{isbn}}
 X-Custom-Authorization: token {{token}}
-### 9979215747
 
 ### Create book
 POST http://{{host}}/api/books

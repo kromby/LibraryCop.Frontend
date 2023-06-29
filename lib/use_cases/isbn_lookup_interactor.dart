@@ -52,7 +52,8 @@ class ISBNLookupInteractor {
               state: 0,
               stateName: 'Ekki til í bókasafni',
               lastChanged: DateTime.now(),
-              lastChangedBy: ''));
+              lastChangedBy: '',
+              lastChangedByName: ''));
     } else {
       log.e('Error retrieving book $isbn');
       throw Exception('Upp kom villa við að sækja bók');

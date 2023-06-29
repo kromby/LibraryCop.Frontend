@@ -42,7 +42,11 @@ class _BookWidgetState extends State<BookWidget> {
         backgroundColor: Theme.of(context).colorScheme.primary,
       ),
       body: Center(
-        child: SingleChildScrollView(child: futureWidget),
+        child: SingleChildScrollView(
+            child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: futureWidget,
+        )),
       ),
     );
   }
