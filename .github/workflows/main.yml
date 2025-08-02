@@ -59,7 +59,7 @@ jobs:
         run: echo ${{ steps.gitversion.outputs.nuGetVersion  }} > version.txt
       # 4
       - name: Upload version.txt
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: gitversion
           path: version.txt
