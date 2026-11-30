@@ -21,7 +21,7 @@ class BookCreateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Skráðu bók'),
+        title: const Text('Skráðu bókina'),
         backgroundColor: Theme.of(context).colorScheme.primary,
       ),
       body: SingleChildScrollView(
