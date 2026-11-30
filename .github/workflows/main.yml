@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
       # 2
@@ -59,7 +59,7 @@ jobs:
         run: echo ${{ steps.gitversion.outputs.nuGetVersion  }} > version.txt
       # 4
       - name: Upload version.txt
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: gitversion
           path: version.txt
@@ -150,7 +150,7 @@ jobs:
         run: flutter build appbundle      
 
       - name: Upload Android release
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v5
         with:
           name: android-release
           path: build/app/outputs/bundle/release/app-release.aab
@@ -162,10 +162,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v5
       # 2
     - name: Get Android Build from artifacts
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v5
       with:
         name: android-release
       # 3
